@@ -176,7 +176,8 @@ class IsoProductSelection extends Controller
             ->orderBy('product_selection_sub_vendorlistno')
             ->get()
             ->groupBy('product_selection_sub_vendorlistno');  
-        return view('iso.form-product-selection-update',compact('hd','dt','sub'));
+        $dep = DB::table('ms_department')->where('ms_department_flag',true)->get();  
+        return view('iso.form-product-selection-update',compact('hd','dt','sub','dep'));
     }
 
     /**
@@ -485,6 +486,12 @@ class IsoProductSelection extends Controller
 
             // ถ้ามีแล้ว ไม่ต้องทำซ้ำ
             if ($ckhd) {
+                ProductListSelectedHd::where('product_list_selected_hd_id',$ckhd->product_list_selected_hd_id)
+                ->update([
+                    'product_list_selected_hd_type' => $hd->product_selection_hd_type,
+                    'product_list_selected_hd_group' => $hd->product_selection_hd_group,
+                    'product_list_selected_hd_department' => $hd->product_selection_hd_department,
+                ]);
                 $ckdt = ProductSelectionDt::where('product_selection_dt_flag', true)
                 ->where('product_selection_hd_id', $hd->product_selection_hd_id)
                 ->get();
@@ -520,6 +527,9 @@ class IsoProductSelection extends Controller
 
             $insertHD = ProductListSelectedHd::create([
                 'product_list_selected_hd_product' => $hd->product_type1,
+                'product_list_selected_hd_type' => $hd->product_selection_hd_type,
+                'product_list_selected_hd_group' => $hd->product_selection_hd_group,
+                'product_list_selected_hd_department' => $hd->product_selection_hd_department,
                 'person_at' => Auth::user()->name,
                 'product_list_selected_hd_flag' => true,
                 'created_at' => now(),

@@ -148,7 +148,9 @@
                                 <select class="form-control" name="product_selection_hd_type">
                                     <option value="{{$hd->product_selection_hd_type}}">{{$hd->product_selection_hd_type}}</option>
                                     <option value="โรงงาน">โรงงาน</option>
-                                    <option value="สำนักงาน">สำนักงาน</option>
+                                    <option value="สำนักงาน-การศึกษา">สำนักงาน-การศึกษา</option>
+                                    <option value="สำนักงาน-ขายอุตสาหกรรม">สำนักงาน-ขายอุตสาหกรรม</option>
+                                    <option value="สำนักงาน-ส่วนกลาง">สำนักงาน-ส่วนกลาง</option>
                                     <option value="ต่างประเทศ">ต่างประเทศ</option>
                                 </select>
                             </div>
