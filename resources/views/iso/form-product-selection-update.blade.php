@@ -142,22 +142,54 @@
                         <div class="col-12">
                             <h5 class="section-title">ประเภทสินค้า</h5>
                         </div>
-                        <div class="col-md-3 mb-2">
-                            <label class="small text-muted font-weight-bold" for="product_type1">ประเภทที่ 1</label>
-                            <input type="text" class="form-control" name="product_type1" value="{{$hd->product_type1}}" required>
-                        </div>
-                        <div class="col-md-3 mb-2">
-                            <label class="small text-muted font-weight-bold" for="product_type2">ประเภทที่ 2</label>
-                            <input type="text" class="form-control" name="product_type2" value="{{$hd->product_type2}}">
-                        </div>
-                        <div class="col-md-3 mb-2">
-                            <label class="small text-muted font-weight-bold" for="product_type3">ประเภทที่ 3</label>
-                            <input type="text" class="form-control" name="product_type3" value="{{$hd->product_type3}}">
-                        </div>
-                        <div class="col-md-3 mb-2">
-                            <label class="small text-muted font-weight-bold" for="product_type4">ประเภทที่ 4</label>
-                            <input type="text" class="form-control" name="product_type4" value="{{$hd->product_type4}}">
-                        </div>
+                             <div class="col-md-3 mb-3">
+                                <label class="font-weight-500 text-secondary" for="product_selection_hd_type">ประเภทจัดซื้อ</label>
+                                <select class="form-control" name="product_selection_hd_type">
+                                    <option value="{{$hd->product_selection_hd_type}}">{{$hd->product_selection_hd_type}}</option>
+                                    <option value="โรงงาน">โรงงาน</option>
+                                    <option value="สำนักงาน-การศึกษา">สำนักงาน-การศึกษา</option>
+                                    <option value="สำนักงาน-ขายอุตสาหกรรม">สำนักงาน-ขายอุตสาหกรรม</option>
+                                    <option value="สำนักงาน-ส่วนกลาง">สำนักงาน-ส่วนกลาง</option>
+                                    <option value="ต่างประเทศ">ต่างประเทศ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="product_selection_hd_type">กลุ่มสินค้า</label>
+                                <select class="form-control text-center" name="product_selection_hd_group">
+                                    <option value="{{$hd->product_selection_hd_group}}">{{$hd->product_selection_hd_group}}</option>
+                                    <option value="สินค้า">สินค้า</option>
+                                    <option value="บริการ">บริการ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="product_selection_hd_type">แผนก</label>
+                                <select class="form-control text-center" name="product_selection_hd_department">
+                                    <option value="{{$hd->product_selection_hd_department}}">{{$hd->product_selection_hd_department}}</option>
+                                    @foreach ($dep as $item)
+                                        <option value="{{$item->ms_department_name}}">{{$item->ms_department_name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        <div class="col-12">
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <label class="small text-muted font-weight-bold" for="product_type1">ประเภทที่ 1</label>
+                                <input type="text" class="form-control" name="product_type1" value="{{$hd->product_type1}}" required>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="small text-muted font-weight-bold" for="product_type2">ประเภทที่ 2</label>
+                                <input type="text" class="form-control" name="product_type2" value="{{$hd->product_type2}}">
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="small text-muted font-weight-bold" for="product_type3">ประเภทที่ 3</label>
+                                <input type="text" class="form-control" name="product_type3" value="{{$hd->product_type3}}">
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="small text-muted font-weight-bold" for="product_type4">ประเภทที่ 4</label>
+                                <input type="text" class="form-control" name="product_type4" value="{{$hd->product_type4}}">
+                            </div>
+                        </div> 
+                        </div>                                            
                     </div>
 
                     <!-- ส่วนที่ 2: ตารางรายละเอียดผู้ขาย -->

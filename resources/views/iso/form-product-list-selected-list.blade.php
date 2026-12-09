@@ -64,7 +64,7 @@
         overflow: hidden;
         border: 1px solid var(--border-color);
     }
-    
+
     .modern-table thead th {
         background-color: #f1f5f9 !important;
         color: var(--text-dark) !important;
@@ -73,7 +73,7 @@
         border-bottom: 2px solid var(--border-color) !important;
         padding: 14px 10px !important;
     }
-    
+
     .modern-table td {
         padding: 12px 10px !important;
         vertical-align: middle !important;
@@ -82,7 +82,7 @@
         color: #334155;
         font-size: 0.95rem;
     }
-    
+
     .modern-table tbody tr:hover td {
         background-color: #f8fafc !important;
     }
@@ -145,6 +145,15 @@
     }
 
     /* DataTables Custom Controls Override */
+    .dataTables_wrapper .dataTables_paginate {
+        padding-top: 12px;
+    }
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 4px 10px !important;
+        margin: 0 2px !important;
+        cursor: pointer !important;
+        border-radius: 6px !important;
+    }
     .dataTables_wrapper .dataTables_paginate .paginate_button.current {
         background: var(--primary-indigo) !important;
         color: #fff !important;
@@ -169,7 +178,7 @@
 </style>
 
 <div class="container-fluid py-4">
-    <div class="row">  
+    <div class="row">
         <div class="col-12">
             <div class="card custom-card">
                 <div class="custom-card-header">
@@ -184,20 +193,23 @@
                             <div class="small text-muted font-weight-normal">วันที่ฉบับ: 10 Jul. 20</div>
                         </div>
                     </div>
-                    
+
                     <div class="d-flex justify-content-start mt-4">
-                        <a href="{{route('product-list-selected.create')}}" class="btn-indigo-add">
+                        <a href="{{ route('product-list-selected.create') }}" class="btn-indigo-add">
                             <i class="fas fa-plus"></i> เพิ่มเอกสารใหม่
                         </a>
                     </div>
                 </div>
-                
-                <div class="card-body p-4">     
+
+                <div class="card-body p-4">
                     <div class="table-responsive">
                         <table id="tb_job" class="table modern-table text-center">
                             <thead>
                                 <tr>
                                     <th class="text-left" style="width: 70%; padding-left: 24px !important;">PRODUCT GROUP</th>
+                                    <th>ประเภทจัดซื้อ</th>
+                                    <th>กลุ่มสินค้า</th>
+                                    <th>แผนก</th>
                                     <th style="width: 15%;">แก้ไข</th>
                                     <th style="width: 15%;">ลบ</th>
                                 </tr>
@@ -206,17 +218,20 @@
                                 @foreach ($hd as $item)
                                     <tr>
                                         <td class="text-left font-weight-bold" style="padding-left: 24px !important; color: var(--text-dark);">
-                                            {{$item->product_list_selected_hd_product}}
+                                            {{ $item->product_list_selected_hd_product }}
                                         </td>
+                                        <td>{{ $item->product_list_selected_hd_type }}</td>
+                                        <td>{{ $item->product_list_selected_hd_group }}</td>
+                                        <td>{{ $item->product_list_selected_hd_department }}</td>
                                         <td>
-                                            <a href="{{route('product-list-selected.edit',$item->product_list_selected_hd_id)}}" class="btn-action-edit" title="แก้ไข">
+                                            <a href="{{ route('product-list-selected.edit', $item->product_list_selected_hd_id) }}" class="btn-action-edit" title="แก้ไข">
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                         </td>
                                         <td>
                                             <a href="javascript:void(0)" class="btn-action-delete" title="ลบ" onclick="confirmDel('{{ $item->product_list_selected_hd_id }}')">
                                                 <i class="fas fa-trash"></i>
-                                            </a> 
+                                            </a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -233,11 +248,24 @@
 @push('scriptjs')
 <!-- Sweet Alerts js -->
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+
+<!-- DataTables Buttons (โหลดเผื่อกรณี layouts.main ยังไม่ได้โหลด) -->
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+
 <script>
 $(document).ready(function() {
+    if ($.fn.DataTable.isDataTable('#tb_job')) {
+        $('#tb_job').DataTable().destroy();
+    }
+
     $('#tb_job').DataTable({
-        "pageLength": 50,
-        "lengthMenu": [
+        pageLength: 50,
+        lengthMenu: [
             [10, 25, 50, -1],
             [10, 25, 50, "All"]
         ],
@@ -250,21 +278,21 @@ $(document).ready(function() {
             type: 'string'
         }],
         order: [
-            [0, "asc"] // เปลี่ยนลำดับการจัดเรียงจาก index 1 (ปุ่มแก้ไข) ไปเป็น index 0 (ชื่อกลุ่มสินค้า) เพื่อความถูกต้อง
+            [0, "asc"]
         ],
         fixedHeader: {
             header: false,
             footer: false
         },
         pagingType: "full_numbers",
-        bSort: true,    
+        bSort: true
     });
 });
 
-confirmDel = (refid) => {       
+function confirmDel(refid) {
     Swal.fire({
         title: 'คุณแน่ใจหรือไม่ !',
-        text: `คุณต้องการลบรายการนี้หรือไม่ ?`,
+        text: 'คุณต้องการลบรายการนี้หรือไม่ ?',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'ยืนยัน',
