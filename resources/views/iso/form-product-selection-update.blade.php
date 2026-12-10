@@ -574,7 +574,14 @@
                                 </div>
                                 <input class="form-control mb-2" name="reviewed_by" value="{{$hd->reviewed_by}}" readonly>
                                 <label class="small text-muted mb-1">วันที่ทบทวน</label>
-                                <input class="form-control" type="date" name="reviewed_date" value="{{ $hd->reviewed_date }}">
+                                <input
+    id="date_reviewed_{{ $hd->product_selection_hd_id }}"
+    class="form-control"
+    type="date"
+    name="reviewed_date"
+    value="{{ $hd->reviewed_date ? \Carbon\Carbon::parse($hd->reviewed_date)->format('Y-m-d') : '' }}"
+    {{ $hd->reviewed_status != 'N' ? 'readonly' : '' }}
+>
                             </div>
                         </div> 
 
@@ -597,7 +604,14 @@
                                 </div>
                                 <input class="form-control mb-2" name="approved_by1" value="{{$hd->approved_by1}}" readonly>
                                 <label class="small text-muted mb-1">วันที่อนุมัติ</label>
-                                <input class="form-control" type="date" name="approved_date1" value="{{ $hd->approved_date1 }}">
+                                <input
+    id="date_approved1_{{ $hd->product_selection_hd_id }}"
+    class="form-control"
+    type="date"
+    name="approved_date1"
+    value="{{ $hd->approved_date1 ? \Carbon\Carbon::parse($hd->approved_date1)->format('Y-m-d') : '' }}"
+    {{ $hd->approved_status1 != 'N' ? 'readonly' : '' }}
+>
                             </div>
                         </div>                       
 
@@ -644,7 +658,14 @@
                                 </div>
                                 <input class="form-control mb-2" name="approved_by2" value="{{$hd->approved_by2}}" readonly>
                                 <label class="small text-muted mb-1">วันที่อนุมัติ</label>
-                                <input class="form-control" type="date" name="approved_date2" value="{{ $hd->approved_date2}}">
+                              <input
+    id="date_approved2_{{ $hd->product_selection_hd_id }}"
+    class="form-control"
+    type="date"
+    name="approved_date2"
+    value="{{ $hd->approved_date2 ? \Carbon\Carbon::parse($hd->approved_date2)->format('Y-m-d') : '' }}"
+    {{ $hd->approved_status2 != 'N' ? 'readonly' : '' }}
+>
                             </div>
                         </div>                 
                     </div>
@@ -661,9 +682,17 @@
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
 <script>
 function confirmApp(id, step) {
+    const dateEl = document.getElementById('date_' + step + '_' + id);
+    const selectedDate = dateEl ? dateEl.value : '';
+
+    if (!selectedDate) {
+        Swal.fire('แจ้งเตือน', 'กรุณาเลือกวันที่ก่อนยืนยันการดำเนินการ', 'warning');
+        return;
+    }
+
     Swal.fire({
         title: 'ยืนยันการดำเนินการ?',
-        text: 'คุณต้องการยืนยันขั้นตอน ' + step + ' ใช่หรือไม่',
+        text: 'คุณต้องการยืนยันขั้นตอน ' + step + ' วันที่ ' + selectedDate + ' ใช่หรือไม่',
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#6366f1',
@@ -672,8 +701,39 @@ function confirmApp(id, step) {
         cancelButtonText: 'ยกเลิก'
     }).then((result) => {
         if (result.isConfirmed) {
-            // เชื่อมต่อ route หรือ AJAX ของระบบคุณตรงนี้
-            console.log('Approve ID:', id, 'Step:', step);
+            fetch("/ApprovedProductSelectionHd", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    refid: id,
+                    status: step,
+                    selected_date: selectedDate
+                })
+            })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.message || 'เกิดข้อผิดพลาดในการอัปเดต');
+                }
+                return data;
+            })
+            .then((data) => {
+                if (data.status) {
+                    Swal.fire('สำเร็จ', data.message, 'success').then(() => {
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire('ผิดพลาด', data.message || 'ไม่สามารถบันทึกข้อมูลได้', 'error');
+                }
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                Swal.fire('ผิดพลาด', error.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์', 'error');
+            });
         }
     });
 }

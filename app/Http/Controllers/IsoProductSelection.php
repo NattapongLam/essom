@@ -439,41 +439,47 @@ class IsoProductSelection extends Controller
             'message' => 'ยกเลิกเอกสารเรียบร้อยแล้ว'
         ]);    
     }
+    
     public function ApprovedProductSelectionHd(Request $request)
     {
-        if($request->status == "reviewed"){
-            $hd = ProductSelectionHd::where('product_selection_hd_id',$request->refid)
-            ->update([
-            'reviewed_status' => "Y",
-            'reviewed_date' => Carbon::now(),
-            ]);
-            return response()->json([
-                'status' => true,
-                'message' => 'อนุมัติเอกสารเรียบร้อยแล้ว'
-            ]);    
-        }else if($request->status == "approved1"){
-            $hd = ProductSelectionHd::where('product_selection_hd_id',$request->refid)
-            ->update([
-            'approved_status1' => "Y",
-            'approved_date1' =>Carbon::now(),
-            ]);
-            return response()->json([
-                'status' => true,
-                'message' => 'อนุมัติเอกสารเรียบร้อยแล้ว'
-            ]);    
+        $request->validate([
+            'refid'         => 'required',
+            'status'        => 'required|in:reviewed,approved1,approved2',
+            'selected_date' => 'required|date',
+        ]);
 
-        }else if($request->status == "approved2"){
-            $hd = ProductSelectionHd::where('product_selection_hd_id',$request->refid)
-            ->update([
-            'approved_status2' => "Y",
-            'approved_date2' => Carbon::now(),
-            ]);
+        $dateValue = Carbon::parse($request->selected_date)->format('Y-m-d');
+
+        $map = [
+            'reviewed' => [
+                'reviewed_status' => 'Y',
+                'reviewed_date'   => $dateValue,
+            ],
+            'approved1' => [
+                'approved_status1' => 'Y',
+                'approved_date1'   => $dateValue,
+            ],
+            'approved2' => [
+                'approved_status2' => 'Y',
+                'approved_date2'   => $dateValue,
+            ],
+        ];
+
+        $updated = ProductSelectionHd::where('product_selection_hd_id', $request->refid)
+            ->update($map[$request->status]);
+
+        if ($updated === 0) {
             return response()->json([
-                'status' => true,
-                'message' => 'อนุมัติเอกสารเรียบร้อยแล้ว'
-            ]);    
+                'status'  => false,
+                'message' => 'ไม่พบข้อมูลเอกสารที่ต้องการอัปเดต',
+            ], 404);
         }
-        
+
+        return response()->json([
+            'status'         => true,
+            'message'        => 'อนุมัติเอกสารเรียบร้อยแล้ว',
+            'approved_date2' => $request->status === 'approved2' ? $dateValue : null,
+        ]);
     }
 
     public function updateProductSelection(Request $request)
