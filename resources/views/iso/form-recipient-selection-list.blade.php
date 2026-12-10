@@ -166,6 +166,8 @@
                                     <th>ชื่อผู้ติดต่อ</th>
                                     <th>เบอร์โทร</th>
                                     <th>เสนอโดย</th>
+                                    <th>ผู้ทบทวน</th>
+                                    <th>ผู้อนุมัติ</th>
                                     <th>ประเภทจัดซื้อ</th>
                                     <th>แก้ไข</th>
                                     <th>ประเมิน</th>
@@ -183,6 +185,14 @@
                                         <td>
                                             <span class="font-weight-500">{{$item->requested_by}}</span><br>
                                             <small class="text-muted"><i class="far fa-calendar-alt mr-1"></i>{{$item->requested_date}}</small>
+                                        </td>
+                                        <td>
+                                            <span class="font-weight-500">{{$item->reviewed_by}}</span><br>
+                                            <small class="text-muted"><i class="far fa-calendar-alt mr-1"></i>{{$item->reviewed_date}}</small>
+                                        </td>
+                                        <td>
+                                            <span class="font-weight-500">{{$item->approved_by1}}</span><br>
+                                            <small class="text-muted"><i class="far fa-calendar-alt mr-1"></i>{{$item->approved_date1}}</small>
                                         </td>
                                         <td><span class="badge badge-soft-primary px-2 py-1" style="background: #eff6ff; color: #2563eb;">{{$item->recipient_selection_hd_type}}</span></td>
                                         <td>

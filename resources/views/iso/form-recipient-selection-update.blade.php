@@ -661,9 +661,16 @@
                             <input class="form-control mt-1" name="reviewed_by" value="{{$hd->reviewed_by}}" readonly>
                         </div>
                         <div class="col-md-3 form-group">
-                            <label for="reviewed_date">วันที่</label>
-                            <input class="form-control" type="date" name="reviewed_date" value="{{$hd->reviewed_date }}" readonly>
-                        </div>
+    <label for="reviewed_date">วันที่</label>
+    <input
+        id="date_reviewed_{{ $hd->recipient_selection_hd_id }}"
+        class="form-control"
+        type="date"
+        name="reviewed_date"
+        value="{{ $hd->reviewed_date ? \Carbon\Carbon::parse($hd->reviewed_date)->format('Y-m-d') : '' }}"
+        {{ $hd->reviewed_status != 'N' ? 'readonly' : '' }}
+    >
+</div>
                     </div> 
 
                     <div class="row">
@@ -684,10 +691,17 @@
                             </span>             
                             <input class="form-control mt-1" name="approved_by1" value="{{$hd->approved_by1}}" readonly>
                         </div>
-                        <div class="col-md-3 form-group">
-                            <label for="approved_date1">วันที่</label>
-                            <input class="form-control" type="date" name="approved_date1" value="{{ $hd->approved_date1 }}" readonly>
-                        </div>
+                       <div class="col-md-3 form-group">
+    <label for="approved_date1">วันที่</label>
+    <input
+        id="date_approved1_{{ $hd->recipient_selection_hd_id }}"
+        class="form-control"
+        type="date"
+        name="approved_date1"
+        value="{{ $hd->approved_date1 ? \Carbon\Carbon::parse($hd->approved_date1)->format('Y-m-d') : '' }}"
+        {{ $hd->approved_status1 != 'N' ? 'readonly' : '' }}
+    >
+</div>
                     </div>                   
 
                     <!-- ส่วนประเมินผลผู้รับจ้างช่วง -->
@@ -783,7 +797,14 @@
                         </div>
                         <div class="col-md-3 form-group">
                             <label for="approved_date2">วันที่</label>
-                            <input class="form-control" type="date" name="approved_date2" value="{{ $hd->approved_date2 }}" readonly>
+                            <input
+                                id="date_approved2_{{ $hd->recipient_selection_hd_id }}"
+                                class="form-control"
+                                type="date"
+                                name="approved_date2"
+                                value="{{ $hd->approved_date2 ? \Carbon\Carbon::parse($hd->approved_date2)->format('Y-m-d') : '' }}"
+                                {{ $hd->approved_status2 != 'N' ? 'readonly' : '' }}
+                            >
                         </div>
                     </div>                     
                 </div>
@@ -797,10 +818,21 @@
 <!-- Sweet Alerts js -->
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
 <script>
-confirmApp = (refid, status) => {       
+confirmApp = (refid, status) => {
+    const selectedDate = $(`#date_${status}_${refid}`).val();
+
+    if (!selectedDate) {
+        Swal.fire({
+            title: 'แจ้งเตือน',
+            text: 'กรุณาเลือกวันที่ก่อนยืนยันการดำเนินการ',
+            icon: 'warning'
+        });
+        return;
+    }
+
     Swal.fire({
         title: 'คุณแน่ใจหรือไม่ !',
-        text: `คุณต้องการอนุมัติรายการนี้หรือไม่ ?`,
+        text: `คุณต้องการอนุมัติรายการนี้ (วันที่ ${selectedDate}) หรือไม่ ?`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'ยืนยัน',
@@ -816,14 +848,15 @@ confirmApp = (refid, status) => {
                 data: {
                     "_token": "{{ csrf_token() }}",
                     "refid": refid,
-                    'status': status
+                    "status": status,
+                    "selected_date": selectedDate
                 },
                 dataType: "json",
                 success: function(data) {
                     if (data.status == true) {
                         Swal.fire({
                             title: 'สำเร็จ',
-                            text: 'อนุมัติเอกสารเรียบร้อยแล้ว',
+                            text: data.message || 'อนุมัติเอกสารเรียบร้อยแล้ว',
                             icon: 'success'
                         }).then(function() {
                             location.reload();
@@ -831,10 +864,17 @@ confirmApp = (refid, status) => {
                     } else {
                         Swal.fire({
                             title: 'ไม่สำเร็จ',
-                            text: 'อนุมัติเอกสารไม่สำเร็จ',
+                            text: data.message || 'อนุมัติเอกสารไม่สำเร็จ',
                             icon: 'error'
                         });
                     }
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        title: 'ไม่สำเร็จ',
+                        text: xhr.responseJSON?.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์',
+                        icon: 'error'
+                    });
                 }
             });
         } else if (result.dismiss === Swal.DismissReason.cancel) {
@@ -845,6 +885,6 @@ confirmApp = (refid, status) => {
             });
         }
     });
-}
+};
 </script>
 @endpush
