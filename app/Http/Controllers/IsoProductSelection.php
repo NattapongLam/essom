@@ -230,6 +230,7 @@ class IsoProductSelection extends Controller
                 'purchase_date' => $request->purchase_date,
                 'reviewed_by' => $request->reviewed_by,
                 'approved_by1' => $request->approved_by1,
+                'approved_by2' => $request->approved_by2,
                 'product_selection_hd_group' => $request->product_selection_hd_group,
                 'product_selection_hd_department' => $request->product_selection_hd_department,
             ];

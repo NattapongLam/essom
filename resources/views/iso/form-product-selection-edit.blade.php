@@ -575,7 +575,7 @@
                                     @endforeach
                                 </select>
                                 <label class="small text-muted mt-2">วันที่ทบทวน</label>
-                                <input class="form-control bg-white" type="date" name="reviewed_date" value="{{ $hd->reviewed_date ? \Carbon\Carbon::parse($hd->reviewed_date)->format('Y-m-d') : '' }}" readonly>
+                                <input class="form-control bg-white" type="date" name="reviewed_date" value="{{ $hd->reviewed_date ? \Carbon\Carbon::parse($hd->reviewed_date)->format('Y-m-d') : '' }}">
                             </div>
 
                             <div class="col-12 col-md-6 col-lg-4 mb-3">
@@ -587,7 +587,7 @@
                                     @endforeach
                                 </select>
                                 <label class="small text-muted mt-2">ผู้อนุมัติวันที่</label>
-                                <input class="form-control bg-white" type="date" name="approved_date1" value="{{ $hd->approved_date1 ? \Carbon\Carbon::parse($hd->approved_date1)->format('Y-m-d') : '' }}" readonly>
+                                <input class="form-control bg-white" type="date" name="approved_date1" value="{{ $hd->approved_date1 ? \Carbon\Carbon::parse($hd->approved_date1)->format('Y-m-d') : '' }}">
                             </div>
 
                             <div class="col-12 col-md-6 col-lg-4 mb-3">
@@ -599,7 +599,7 @@
                                     @endforeach
                                 </select>
                                 <label class="small text-muted mt-2">วันที่ประเมิน</label>
-                                <input class="form-control bg-white" type="date" name="assessor_date" value="{{ $hd->assessor_date ? \Carbon\Carbon::parse($hd->assessor_date)->format('Y-m-d') : '' }}" readonly>
+                                <input class="form-control bg-white" type="date" name="assessor_date" value="{{ $hd->assessor_date ? \Carbon\Carbon::parse($hd->assessor_date)->format('Y-m-d') : '' }}">
                             </div>
 
                             <div class="col-12 col-md-6 col-lg-4 mb-3">
@@ -611,7 +611,7 @@
                                     @endforeach
                                 </select>
                                 <label class="small text-muted mt-2">วันที่ประเมิน</label>
-                                <input class="form-control bg-white" type="date" name="purchase_date" value="{{ $hd->purchase_date ? \Carbon\Carbon::parse($hd->purchase_date)->format('Y-m-d') : '' }}" readonly>
+                                <input class="form-control bg-white" type="date" name="purchase_date" value="{{ $hd->purchase_date ? \Carbon\Carbon::parse($hd->purchase_date)->format('Y-m-d') : '' }}">
                             </div>
 
                             <div class="col-12 col-md-6 col-lg-4 mb-3">
@@ -623,7 +623,7 @@
                                     @endforeach
                                 </select>
                                 <label class="small text-muted mt-2">วันที่อนุมัติ</label>
-                                <input class="form-control bg-white" type="date" name="approved_date2" value="{{ $hd->approved_date2 ? \Carbon\Carbon::parse($hd->approved_date2)->format('Y-m-d') : '' }}" readonly>
+                                <input class="form-control bg-white" type="date" name="approved_date2" value="{{ $hd->approved_date2 ? \Carbon\Carbon::parse($hd->approved_date2)->format('Y-m-d') : '' }}">
                             </div>
                         </div>
 
