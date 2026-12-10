@@ -379,7 +379,7 @@
                                                     <input class="form-control form-control-sm" name="product_selection_dt_vendor_remark[]" value="{{$item->product_selection_dt_vendor_remark}}" readonly>
                                                 </td>
                                                 <td>
-                                                    <input class="form-control form-control-sm" name="product_selection_dt_brand[]" value="{{$item->product_selection_dt_brand}}" readonly>                                        
+                                                    <textarea class="form-control form-control-sm" name="product_selection_dt_brand[]" rows="5" readonly>{{$item->product_selection_dt_brand}}</textarea>                                      
                                                 </td>
 
                                                 <!-- โซนคุณสมบัติเบื้องต้น -->

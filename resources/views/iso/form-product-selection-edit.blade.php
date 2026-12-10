@@ -392,7 +392,7 @@
                                                         <input class="form-control form-control-sm" name="product_selection_dt_vendor_remark[]" value="{{$item->product_selection_dt_vendor_remark}}" placeholder="ข้อมูลเพิ่มเติม">
                                                     </td>
                                                     <td>
-                                                        <input class="form-control form-control-sm" name="product_selection_dt_brand[]" value="{{$item->product_selection_dt_brand}}" placeholder="ยี่ห้อสินค้า">                                       
+                                                        <textarea class="form-control form-control-sm" name="product_selection_dt_brand[]" rows="5" placeholder="ยี่ห้อสินค้า">{{$item->product_selection_dt_brand}}</textarea>                                       
                                                     </td>
 
                                                     <!-- โซนคุณสมบัติเบื้องต้น -->
@@ -404,7 +404,7 @@
                                                         <span class="cell-mini-label text-info">(A) ตรงสเปก</span>
                                                     </td>
                                                     <td class="td-qual-zone">
-                                                        <input type="text" class="form-control form-control-sm text-center input-grade-b mx-auto" name="product_selection_hd_grade_b[]" value="{{$item->product_selection_hd_grade_b}}" placeholder="ระบุ...">
+                                                        <textarea type="text" class="form-control form-control-sm" name="product_selection_hd_grade_b[]" rows="5" placeholder="ระบุ...">{{$item->product_selection_hd_grade_b}}</textarea>
                                                         <span class="cell-mini-label text-info">(B) มาตรฐาน</span>
                                                     </td>
                                                     <td class="td-qual-zone">
