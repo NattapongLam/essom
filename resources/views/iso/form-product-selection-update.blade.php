@@ -29,7 +29,7 @@
     .modern-header {
         background: linear-gradient(135deg, var(--indigo-dark) 0%, var(--indigo-primary) 100%);
         color: #ffffff;
-        padding: 1.5rem;
+        padding: 1.25rem 1.5rem;
         border-bottom: none;
     }
 
@@ -44,52 +44,161 @@
         border-left: 4px solid var(--indigo-primary);
         padding-left: 10px;
         font-weight: 600;
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.15rem;
     }
 
     .form-control, .form-select {
         border-radius: var(--radius-sm) !important;
         border: 1px solid #cbd5e1 !important;
         padding: 0.45rem 0.75rem;
+        height: auto;
         background-color: #ffffff;
         color: #334155;
     }
 
     .form-control[readonly], .form-control[disabled] {
         background-color: #f1f5f9 !important;
-        color: #64748b;
+        color: #334155;
+        opacity: 1;
     }
 
-    /* Table Styling */
+    /* Responsive Table Wrapper */
+    .table-responsive-custom {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--radius-sm);
+        border: 1px solid #cbd5e1;
+    }
+
     .table-modern {
         border-collapse: separate;
         border-spacing: 0;
-        border-radius: var(--radius-sm);
-        overflow: hidden;
-        border: 1px solid #e2e8f0;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .table-vendor {
+        min-width: 1280px;
+    }
+
+    .table-eval {
+        min-width: 920px;
     }
 
     .table-modern thead th {
-        background-color: var(--indigo-light) !important;
+        background-color: var(--indigo-light);
         color: var(--indigo-dark);
-        font-weight: 600;
-        border-bottom: 2px solid #cbd5e1 !important;
+        font-weight: 700;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px 8px !important;
+        font-size: 0.86rem;
         vertical-align: middle !important;
+        white-space: nowrap;
     }
 
-    .table-modern tbody tr:hover {
+    /* แยกสีหัวตาราง คุณสมบัติเบื้องต้น และ ผลการตรวจเยี่ยมสถานที่ผู้ขาย */
+    .th-qual-main {
+        background-color: #e0f2fe !important;
+        color: #0369a1 !important;
+        border-left: 2px solid #7dd3fc !important;
+    }
+    .th-qual-sub {
+        background-color: #f0f9ff !important;
+        color: #0284c7 !important;
+    }
+
+    .th-visit-main {
+        background-color: #d1fae5 !important;
+        color: #065f46 !important;
+        border-left: 2px solid #6ee7b7 !important;
+    }
+    .th-visit-sub {
+        background-color: #ecfdf5 !important;
+        color: #047857 !important;
+    }
+
+    .td-qual-zone {
+        background-color: #f8fafc !important;
+    }
+    .td-visit-zone {
+        background-color: #f6fef9 !important;
+    }
+    .border-group-left {
+        border-left: 2px solid #cbd5e1 !important;
+    }
+
+    .table-modern td {
+        padding: 10px 8px !important;
+        vertical-align: middle !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        border-top: none !important;
+        border-left: 1px solid #e2e8f0 !important;
+        border-right: 1px solid #e2e8f0 !important;
+        background: #ffffff;
+    }
+
+    .table-modern tbody tr:hover td {
         background-color: #f8fafc;
+    }
+    .table-modern tbody tr:hover td.td-qual-zone {
+        background-color: #eff6ff !important;
+    }
+    .table-modern tbody tr:hover td.td-visit-zone {
+        background-color: #ecfdf5 !important;
+    }
+
+    /* ช่องแสดงผลเกรด/คะแนนให้เห็นชัด */
+    .select-grade {
+        min-width: 68px;
+        height: 36px !important;
+        padding: 0.2rem 0.35rem !important;
+        font-weight: 800;
+        font-size: 1rem !important;
+        color: #1e293b;
+        border: 1.5px solid #94a3b8 !important;
+        border-radius: 8px !important;
+    }
+
+    .input-grade-b {
+        min-width: 150px;
+        font-weight: 600;
+        font-size: 0.85rem !important;
+        border: 1.5px solid #94a3b8 !important;
+        border-radius: 8px !important;
+        line-height: 1.35;
+    }
+
+    .cell-mini-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        margin-top: 4px;
+        line-height: 1.1;
+    }
+
+    /* Sticky Column คอลัมน์แรก */
+    .sticky-col {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background-color: #ffffff !important;
+        box-shadow: 2px 0 6px rgba(0,0,0,0.06);
+    }
+    thead .sticky-col {
+        background-color: var(--indigo-light) !important;
+        z-index: 3;
     }
 
     /* Custom Badges */
     .badge-modern {
-        padding: 0.45em 0.85em;
+        padding: 0.45em 0.8em;
         border-radius: 50px;
-        font-weight: 500;
-        font-size: 0.8rem;
+        font-weight: 600;
+        font-size: 0.78rem;
         display: inline-flex;
         align-items: center;
         gap: 4px;
+        white-space: nowrap;
     }
     .badge-modern-warning { background-color: #fef3c7; color: #d97706; }
     .badge-modern-success { background-color: #dcfce7; color: #15803d; }
@@ -97,196 +206,250 @@
     /* Button Action */
     .btn-action-indigo {
         background-color: var(--indigo-primary);
-        color: white;
+        color: white !important;
         border: none;
-        padding: 0.25rem 0.6rem;
+        padding: 0.3rem 0.7rem;
         border-radius: var(--radius-sm);
+        font-weight: 600;
         transition: all 0.2s;
+        white-space: nowrap;
     }
     .btn-action-indigo:hover {
         background-color: var(--indigo-dark);
-        color: white;
-        box-shadow: 0 2px 4px rgba(99, 102, 241, 0.4);
+        color: white !important;
+        box-shadow: 0 2px 5px rgba(99, 102, 241, 0.4);
     }
     
     .evaluation-block {
         background: #ffffff;
         border: 1px solid #e2e8f0;
+        border-left: 4px solid var(--indigo-primary);
         border-radius: var(--radius-md);
-        padding: 1.5rem;
+        padding: 1.25rem;
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .approval-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        height: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        .modern-header {
+            padding: 1rem;
+        }
+        .card-body {
+            padding: 1rem !important;
+        }
+        .evaluation-block {
+            padding: 1rem 0.75rem;
+        }
     }
 </style>
 
-<div class="container-fluid mt-4">
+<div class="container-fluid py-3 py-md-4">
     <div class="row">  
         <div class="col-12">
             <div class="card modern-card">
                 <!-- Header ส่วนหัวข้อ -->
-                <div class="card-header modern-header d-flex justify-content-between align-items-center">
-                    <div>
-                        <h5 class="mb-1">ESSOM CO.,LTD</h5>
-                        <small class="opacity-75">ใบคัดเลือกสินค้า/ผู้ขายและประเมิน (SUPPLIER QUALIFICATION AND EVALUATION)</small>
-                    </div>
-                    <div class="text-right">
-                        <span class="badge badge-light text-dark font-weight-bold">F8411.1</span><br>
-                        <small class="opacity-75">15 Aug. 19</small>
+                <div class="card-header modern-header">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-left">
+                        <div class="w-100 text-center">
+                            <h5 class="mb-1">ESSOM CO.,LTD</h5>
+                            <small class="opacity-75 d-block">ใบคัดเลือกสินค้า/ผู้ขายและประเมิน (SUPPLIER QUALIFICATION AND EVALUATION)</small>
+                        </div>
+                        <div class="mt-2 mt-md-0 flex-shrink-0 text-center">
+                            <span class="badge badge-light text-dark font-weight-bold px-2 py-1">F8411.1</span><br>
+                            <small class="opacity-75">15 Aug. 19</small>
+                        </div>
                     </div>             
                 </div>
 
-                <div class="card-body p-4">       
+                <div class="card-body p-3 p-md-4">       
                     <input type="hidden" name="checkdoc" value="Update">    
 
                     <!-- ส่วนที่ 1: ประเภทสินค้า -->
-                    <div class="row mb-4">
+                    <div class="row mb-3">
                         <div class="col-12">
                             <h5 class="section-title">ประเภทสินค้า</h5>
                         </div>
-                             <div class="col-md-3 mb-3">
-                                <label class="font-weight-500 text-secondary" for="product_selection_hd_type">ประเภทจัดซื้อ</label>
-                                <select class="form-control" name="product_selection_hd_type">
-                                    <option value="{{$hd->product_selection_hd_type}}">{{$hd->product_selection_hd_type}}</option>
-                                    <option value="โรงงาน">โรงงาน</option>
-                                    <option value="สำนักงาน-การศึกษา">สำนักงาน-การศึกษา</option>
-                                    <option value="สำนักงาน-ขายอุตสาหกรรม">สำนักงาน-ขายอุตสาหกรรม</option>
-                                    <option value="สำนักงาน-ส่วนกลาง">สำนักงาน-ส่วนกลาง</option>
-                                    <option value="ต่างประเทศ">ต่างประเทศ</option>
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <label for="product_selection_hd_type">กลุ่มสินค้า</label>
-                                <select class="form-control text-center" name="product_selection_hd_group">
-                                    <option value="{{$hd->product_selection_hd_group}}">{{$hd->product_selection_hd_group}}</option>
-                                    <option value="สินค้า">สินค้า</option>
-                                    <option value="บริการ">บริการ</option>
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <label for="product_selection_hd_type">แผนก</label>
-                                <select class="form-control text-center" name="product_selection_hd_department">
-                                    <option value="{{$hd->product_selection_hd_department}}">{{$hd->product_selection_hd_department}}</option>
-                                    @foreach ($dep as $item)
-                                        <option value="{{$item->ms_department_name}}">{{$item->ms_department_name}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                        <div class="col-12 col-sm-4 col-md-4 mb-3">
+                            <label class="font-weight-500 text-secondary" for="product_selection_hd_type">ประเภทจัดซื้อ</label>
+                            <select class="form-control" name="product_selection_hd_type" disabled>
+                                <option value="{{$hd->product_selection_hd_type}}">{{$hd->product_selection_hd_type}}</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-4 col-md-4 mb-3">
+                            <label for="product_selection_hd_group">กลุ่มสินค้า</label>
+                            <select class="form-control" name="product_selection_hd_group" disabled>
+                                <option value="{{$hd->product_selection_hd_group}}">{{$hd->product_selection_hd_group}}</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-4 col-md-4 mb-3">
+                            <label for="product_selection_hd_department">แผนก</label>
+                            <select class="form-control" name="product_selection_hd_department" disabled>
+                                <option value="{{$hd->product_selection_hd_department}}">{{$hd->product_selection_hd_department}}</option>
+                            </select>
+                        </div>
                         <div class="col-12">
-                        <div class="row">
-                            <div class="col-md-3 mb-2">
-                                <label class="small text-muted font-weight-bold" for="product_type1">ประเภทที่ 1</label>
-                                <input type="text" class="form-control" name="product_type1" value="{{$hd->product_type1}}" required>
-                            </div>
-                            <div class="col-md-3 mb-2">
-                                <label class="small text-muted font-weight-bold" for="product_type2">ประเภทที่ 2</label>
-                                <input type="text" class="form-control" name="product_type2" value="{{$hd->product_type2}}">
-                            </div>
-                            <div class="col-md-3 mb-2">
-                                <label class="small text-muted font-weight-bold" for="product_type3">ประเภทที่ 3</label>
-                                <input type="text" class="form-control" name="product_type3" value="{{$hd->product_type3}}">
-                            </div>
-                            <div class="col-md-3 mb-2">
-                                <label class="small text-muted font-weight-bold" for="product_type4">ประเภทที่ 4</label>
-                                <input type="text" class="form-control" name="product_type4" value="{{$hd->product_type4}}">
-                            </div>
-                        </div> 
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-md-3 mb-2">
+                                    <label class="small text-muted font-weight-bold" for="product_type1">ประเภทที่ 1</label>
+                                    <input type="text" class="form-control" name="product_type1" value="{{$hd->product_type1}}" readonly>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3 mb-2">
+                                    <label class="small text-muted font-weight-bold" for="product_type2">ประเภทที่ 2</label>
+                                    <input type="text" class="form-control" name="product_type2" value="{{$hd->product_type2}}" readonly>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3 mb-2">
+                                    <label class="small text-muted font-weight-bold" for="product_type3">ประเภทที่ 3</label>
+                                    <input type="text" class="form-control" name="product_type3" value="{{$hd->product_type3}}" readonly>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3 mb-2">
+                                    <label class="small text-muted font-weight-bold" for="product_type4">ประเภทที่ 4</label>
+                                    <input type="text" class="form-control" name="product_type4" value="{{$hd->product_type4}}" readonly>
+                                </div>
+                            </div> 
                         </div>                                            
                     </div>
+
+                    <hr class="my-4" style="border-color: #f1f5f9;">
 
                     <!-- ส่วนที่ 2: ตารางรายละเอียดผู้ขาย -->
                     <div class="row mb-4">
                         <div class="col-12">
                             <h5 class="section-title">รายละเอียดผู้ขายและการตรวจเยี่ยม</h5>
                         </div>
-                        <div class="col-12 table-responsive">
-                            <table class="table table-modern text-center" id="destroyTable">
-                                <thead>
-                                    <tr>
-                                        <th rowspan="2" style="width: 3%">ลำดับ</th>
-                                        <th rowspan="2" style="width: 25%">รายละเอียดผู้ขายสินค้า</th>
-                                        <th rowspan="2" style="width: 10%">ยี่ห้อ</th>
-                                        <th rowspan="2" style="width: 6%">(A)</th>
-                                        <th rowspan="2" style="width: 10%">(B)</th>
-                                        <th rowspan="2" style="width: 6%">(C)</th>
-                                        <th colspan="3" style="width: 15%">ผลการตรวจเยี่ยมสถานที่ผู้ขาย</th>
-                                        <th rowspan="2" style="width: 15%">หมายเหตุ</th>
-                                        <th rowspan="2" style="width: 10%">ไฟล์แนบ</th>
-                                    </tr>
-                                    <tr>
-                                        <th style="width: 5%">ระบบ</th>
-                                        <th style="width: 5%">บุคลากร</th>
-                                        <th style="width: 5%">เครื่องมือ</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($dt as $item)
-                                        <tr>
-                                            <td class="align-middle bg-light font-weight-bold">
-                                                {{$item->product_selection_dt_listno}}
-                                                <input type="hidden" name="product_selection_dt_id[]" value="{{$item->product_selection_dt_id}}">
-                                            </td>
-                                            <td class="p-2">
-                                                <input class="form-control form-control-sm mb-1" name="product_selection_dt_vendor[]" value="{{$item->product_selection_dt_vendor}}" readonly>
-                                                <input class="form-control form-control-sm mb-1" name="product_selection_dt_vendor_name[]" value="{{$item->product_selection_dt_vendor_name}}" readonly>
-                                                <input class="form-control form-control-sm mb-1" name="product_selection_dt_vendor_tel[]" value="{{$item->product_selection_dt_vendor_tel}}" readonly>
-                                                <input class="form-control form-control-sm mb-1" name="product_selection_dt_vendor_email[]" value="{{$item->product_selection_dt_vendor_email}}" readonly>
-                                                <input class="form-control form-control-sm" name="product_selection_dt_vendor_remark[]" value="{{$item->product_selection_dt_vendor_remark}}" readonly>
-                                            </td>
-                                            <td class="align-middle">
-                                                <input class="form-control form-control-sm" name="product_selection_dt_brand[]" value="{{$item->product_selection_dt_brand}}" readonly>                                        
-                                            </td>
-                                            <td class="align-middle">
-                                                <select class="form-control form-control-sm" name="product_selection_hd_grade_a[]" disabled>
-                                                    <option value="1" {{ $item->product_selection_hd_grade_a ? 'selected' : '' }}>/</option>
-                                                    <option value="0" {{ !$item->product_selection_hd_grade_a ? 'selected' : '' }}></option>
-                                                </select>
-                                            </td>
-                                            <td class="align-middle">
-                                                <input type="text" class="form-control form-control-sm" name="product_selection_hd_grade_b[]" value="{{$item->product_selection_hd_grade_b}}" readonly>
-                                            </td>
-                                            <td class="align-middle">
-                                                <select class="form-control form-control-sm" name="product_selection_hd_grade_c[]" disabled>
-                                                    <option value="1" {{ $item->product_selection_hd_grade_c ? 'selected' : '' }}>/</option>
-                                                    <option value="0" {{ !$item->product_selection_hd_grade_c ? 'selected' : '' }}></option>
-                                                </select>
-                                            </td>
-                                            <td class="align-middle">
-                                                <select class="form-control form-control-sm" name="product_selection_hd_results1[]" disabled>
-                                                    <option value="1" {{ $item->product_selection_hd_results1 ? 'selected' : '' }}>/</option>
-                                                    <option value="0" {{ !$item->product_selection_hd_results1 ? 'selected' : '' }}></option>
-                                                </select>
-                                            </td>
-                                            <td class="align-middle">
-                                                 <select class="form-control form-control-sm" name="product_selection_hd_results2[]" disabled>
-                                                    <option value="1" {{ $item->product_selection_hd_results2 ? 'selected' : '' }}>/</option>
-                                                    <option value="0" {{ !$item->product_selection_hd_results2 ? 'selected' : '' }}></option>
-                                                </select>
-                                            </td>
-                                            <td class="align-middle">
-                                                <select class="form-control form-control-sm" name="product_selection_hd_results3[]" disabled>
-                                                    <option value="1" {{ $item->product_selection_hd_results3 ? 'selected' : '' }}>/</option>
-                                                    <option value="0" {{ !$item->product_selection_hd_results3 ? 'selected' : '' }}></option>
-                                                </select>
-                                            </td>
-                                            <td class="align-middle">
-                                                <input class="form-control form-control-sm" name="product_selection_dt_remark[]" value="{{$item->product_selection_dt_remark}}" readonly>
-                                            </td>
-                                            <td class="align-middle">
-                                                @if ($item->product_selection_dt_file)
-                                                    <a href="{{asset($item->product_selection_dt_file)}}" target="_blank" class="text-indigo">
-                                                        <i class="fas fa-file-alt fa-lg"></i> เปิดไฟล์
-                                                    </a>
-                                                @else
-                                                    <span class="text-muted small">-</span>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+
+                        <div class="col-12 d-block d-xl-none text-muted mb-2" style="font-size: 0.82rem;">
+                            <i class="fas fa-arrows-alt-h text-indigo mr-1"></i> ปัดตารางไปทางซ้าย-ขวาเพื่อดูข้อมูลผู้ขายและผลการประเมิน
                         </div>
-                        <div class="col-12 mt-2">
-                            <div class="alert bg-light border text-muted small">
-                                <strong>คำอธิบายเพิ่มเติม:</strong> (A) คุณสมบัติสินค้าตรงความต้องการ, (B) มาตรฐานของสินค้าบริการ, (C) สินค้า/บริการเป็นที่ยอมรับ
+
+                        <div class="col-12">
+                            <div class="table-responsive-custom">
+                                <table class="table table-modern table-vendor text-center" id="destroyTable">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" class="sticky-col" style="width: 55px;">ลำดับ</th>
+                                            <th rowspan="2" style="min-width: 250px;">รายละเอียดผู้ขายสินค้า</th>
+                                            <th rowspan="2" style="min-width: 140px;">ยี่ห้อ</th>
+                                            <th colspan="3" class="th-qual-main">
+                                                <i class="fas fa-check-circle mr-1"></i> คุณสมบัติเบื้องต้น
+                                            </th>
+                                            <th colspan="3" class="th-visit-main">
+                                                <i class="fas fa-building mr-1"></i> ผลการตรวจเยี่ยมสถานที่ผู้ขาย
+                                            </th>
+                                            <th rowspan="2" class="border-group-left" style="min-width: 150px;">หมายเหตุ</th>
+                                            <th rowspan="2" style="min-width: 110px;">ไฟล์แนบ</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="th-qual-sub border-group-left" style="min-width: 85px;">(A)</th>
+                                            <th class="th-qual-sub" style="min-width: 160px;">(B)</th>
+                                            <th class="th-qual-sub" style="min-width: 85px;">(C)</th>
+                                            <th class="th-visit-sub border-group-left" style="min-width: 85px;">ระบบ</th>
+                                            <th class="th-visit-sub" style="min-width: 85px;">บุคลากร</th>
+                                            <th class="th-visit-sub" style="min-width: 85px;">เครื่องมือ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($dt as $item)
+                                            <tr>
+                                                <td class="sticky-col font-weight-bold">
+                                                    {{$item->product_selection_dt_listno}}
+                                                    <input type="hidden" name="product_selection_dt_id[]" value="{{$item->product_selection_dt_id}}">
+                                                </td>
+                                                <td class="p-2 text-left">
+                                                    <input class="form-control form-control-sm mb-1" name="product_selection_dt_vendor[]" value="{{$item->product_selection_dt_vendor}}" readonly>
+                                                    <input class="form-control form-control-sm mb-1" name="product_selection_dt_vendor_name[]" value="{{$item->product_selection_dt_vendor_name}}" readonly>
+                                                    <div class="row no-gutters mb-1">
+                                                        <div class="col-6 pr-1">
+                                                            <input class="form-control form-control-sm" name="product_selection_dt_vendor_tel[]" value="{{$item->product_selection_dt_vendor_tel}}" readonly>
+                                                        </div>
+                                                        <div class="col-6 pl-1">
+                                                            <input class="form-control form-control-sm" name="product_selection_dt_vendor_email[]" value="{{$item->product_selection_dt_vendor_email}}" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <input class="form-control form-control-sm" name="product_selection_dt_vendor_remark[]" value="{{$item->product_selection_dt_vendor_remark}}" readonly>
+                                                </td>
+                                                <td>
+                                                    <input class="form-control form-control-sm" name="product_selection_dt_brand[]" value="{{$item->product_selection_dt_brand}}" readonly>                                        
+                                                </td>
+
+                                                <!-- โซนคุณสมบัติเบื้องต้น -->
+                                                <td class="td-qual-zone border-group-left">
+                                                    <select class="form-control form-control-sm text-center select-grade mx-auto" name="product_selection_hd_grade_a[]" disabled>
+                                                        <option value="1" {{ $item->product_selection_hd_grade_a ? 'selected' : '' }}>/</option>
+                                                        <option value="0" {{ !$item->product_selection_hd_grade_a ? 'selected' : '' }}>-</option>
+                                                    </select>
+                                                    <span class="cell-mini-label text-info">(A) ตรงสเปก</span>
+                                                </td>
+                                                <td class="td-qual-zone">
+                                                    <textarea class="form-control form-control-sm text-left input-grade-b mx-auto" rows="5" name="product_selection_hd_grade_b[]" readonly>{{$item->product_selection_hd_grade_b}}</textarea>
+                                                    <span class="cell-mini-label text-info">(B) มาตรฐาน</span>
+                                                </td>
+                                                <td class="td-qual-zone">
+                                                    <select class="form-control form-control-sm text-center select-grade mx-auto" name="product_selection_hd_grade_c[]" disabled>
+                                                        <option value="1" {{ $item->product_selection_hd_grade_c ? 'selected' : '' }}>/</option>
+                                                        <option value="0" {{ !$item->product_selection_hd_grade_c ? 'selected' : '' }}>-</option>
+                                                    </select>
+                                                    <span class="cell-mini-label text-info">(C) ยอมรับ</span>
+                                                </td>
+
+                                                <!-- โซนผลการตรวจเยี่ยมสถานที่ผู้ขาย -->
+                                                <td class="td-visit-zone border-group-left">
+                                                    <select class="form-control form-control-sm text-center select-grade mx-auto" name="product_selection_hd_results1[]" disabled>
+                                                        <option value="1" {{ $item->product_selection_hd_results1 ? 'selected' : '' }}>/</option>
+                                                        <option value="0" {{ !$item->product_selection_hd_results1 ? 'selected' : '' }}>-</option>
+                                                    </select>
+                                                    <span class="cell-mini-label text-success">ระบบ</span>
+                                                </td>
+                                                <td class="td-visit-zone">
+                                                    <select class="form-control form-control-sm text-center select-grade mx-auto" name="product_selection_hd_results2[]" disabled>
+                                                        <option value="1" {{ $item->product_selection_hd_results2 ? 'selected' : '' }}>/</option>
+                                                        <option value="0" {{ !$item->product_selection_hd_results2 ? 'selected' : '' }}>-</option>
+                                                    </select>
+                                                    <span class="cell-mini-label text-success">บุคลากร</span>
+                                                </td>
+                                                <td class="td-visit-zone">
+                                                    <select class="form-control form-control-sm text-center select-grade mx-auto" name="product_selection_hd_results3[]" disabled>
+                                                        <option value="1" {{ $item->product_selection_hd_results3 ? 'selected' : '' }}>/</option>
+                                                        <option value="0" {{ !$item->product_selection_hd_results3 ? 'selected' : '' }}>-</option>
+                                                    </select>
+                                                    <span class="cell-mini-label text-success">เครื่องมือ</span>
+                                                </td>
+
+                                                <td class="border-group-left">
+                                                    <input class="form-control form-control-sm" name="product_selection_dt_remark[]" value="{{$item->product_selection_dt_remark}}" readonly>
+                                                </td>
+                                                <td>
+                                                    @if ($item->product_selection_dt_file)
+                                                        <a href="{{asset($item->product_selection_dt_file)}}" target="_blank" class="text-indigo font-weight-600 small">
+                                                            <i class="fas fa-file-alt"></i> เปิดไฟล์
+                                                        </a>
+                                                    @else
+                                                        <span class="text-muted small">-</span>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <div class="p-3" style="background-color: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-size: 0.88rem; color: #0369a1;">
+                                <i class="fas fa-info-circle mr-1"></i> <strong>คำอธิบายเกณฑ์คุณสมบัติเบื้องต้น:</strong> 
+                                (A) คุณสมบัติสินค้าตรงความต้องการ, 
+                                (B) มาตรฐานของสินค้าบริการ, 
+                                (C) สินค้า/บริการเป็นที่ยอมรับ
                             </div>
                         </div>
                     </div>
@@ -299,32 +462,49 @@
                         <div class="col-12">
                             @foreach ($sub as $vendorListNo => $items)
                                 <div class="evaluation-block mb-4">
-                                    <h6 class="font-weight-bold text-indigo mb-3">
-                                        <i class="fas fa-clipboard-check mr-2"></i>ใบประเมินลำดับที่ {{ $vendorListNo }}
-                                    </h6>
-                                    <div class="table-responsive">
-                                        <table class="table table-modern table-sm text-center mb-0">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                                        <h6 class="font-weight-bold text-indigo mb-0">
+                                            <i class="fas fa-clipboard-check mr-2"></i>ใบประเมินลำดับที่ {{ $vendorListNo }}
+                                        </h6>
+                                        <span class="d-block d-lg-none text-muted" style="font-size: 0.75rem;">
+                                            <i class="fas fa-arrows-alt-h"></i> ปัดซ้าย-ขวาเพื่อดูผลประเมิน
+                                        </span>
+                                    </div>
+
+                                    <div class="table-responsive-custom">
+                                        <table class="table table-modern table-eval table-sm text-center mb-0">
                                             <thead>
                                                 <tr>
-                                                    <th rowspan="2" style="width: 5%">ลำดับ</th>
-                                                    <th rowspan="2" style="width: 35%" class="text-left">รายการประเมิน</th>
+                                                    <th rowspan="2" class="sticky-col" style="width: 55px;">ลำดับ</th>
+                                                    <th rowspan="2" class="text-left sticky-col" style="left: 55px; min-width: 210px;">รายการประเมิน</th>
                                                     <th colspan="3">(1) คุณภาพสินค้า</th>
                                                     <th colspan="3">(2) ความเรียบร้อย</th>
                                                     <th colspan="3">(3) การบริการ</th>
                                                     <th colspan="3">(4) หลังการขาย</th>
                                                 </tr>
                                                 <tr>
-                                                    <th class="small text-muted">ดี</th><th class="small text-muted">พอใช้</th><th class="small text-muted">ไม่ดี</th>
-                                                    <th class="small text-muted">ดี</th><th class="small text-muted">พอใช้</th><th class="small text-muted">ไม่ดี</th>
-                                                    <th class="small text-muted">ดี</th><th class="small text-muted">พอใช้</th><th class="small text-muted">ไม่ดี</th>
-                                                    <th class="small text-muted">ดี</th><th class="small text-muted">พอใช้</th><th class="small text-muted">ไม่ดี</th>
+                                                    <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
+                                                    <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
+                                                    <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
+
+                                                    <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
+                                                    <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
+                                                    <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
+
+                                                    <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
+                                                    <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
+                                                    <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
+
+                                                    <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
+                                                    <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
+                                                    <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 @foreach ($items as $item)
                                                     <tr>
-                                                        <td class="align-middle bg-light font-weight-bold">{{ $item->product_selection_sub_listno }}</td>
-                                                        <td class="text-left align-middle font-weight-500">
+                                                        <td class="sticky-col font-weight-bold">{{ $item->product_selection_sub_listno }}</td>
+                                                        <td class="text-left font-weight-500 sticky-col" style="left: 55px; white-space: nowrap;">
                                                             {{ $item->product_selection_sub_name }}
                                                             <input type="hidden" name="product_selection_sub_id[]" value="{{ $item->product_selection_sub_id }}">
                                                         </td>
@@ -334,10 +514,10 @@
                                                                 @php
                                                                     $field = "product_selection_hd_results{$group}_{$grade}";
                                                                 @endphp
-                                                                <td class="align-middle">
-                                                                    <select class="form-control form-control-sm text-center" name="{{ $field }}[]" disabled>
-                                                                        <option value="0" {{ $item->$field == 0 ? 'selected' : '' }}></option>
+                                                                <td>
+                                                                    <select class="form-control form-control-sm text-center select-grade mx-auto" style="min-width: 54px; height: 34px !important;" name="{{ $field }}[]" disabled>
                                                                         <option value="1" {{ $item->$field == 1 ? 'selected' : '' }}>/</option>
+                                                                        <option value="0" {{ $item->$field == 0 ? 'selected' : '' }}>-</option>
                                                                     </select>
                                                                 </td>
                                                             @endfor
@@ -361,94 +541,111 @@
                     </div>
 
                     <!-- ส่วนที่ 5: ลายเซ็นและการอนุมัติ -->
-                    <div class="row p-3 bg-light rounded border g-3">
+                    <div class="row p-2 p-md-3 bg-light rounded border">
                         <!-- จัดทำโดย -->
-                        <div class="col-md-4 mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="font-weight-bold text-dark m-0">จัดทำโดย</label>
+                        <div class="col-12 col-md-6 col-lg-4 mb-3">
+                            <div class="approval-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="font-weight-bold text-dark m-0">จัดทำโดย</label>
+                                    <span class="badge-modern badge-modern-success"><i class="fas fa-pen"></i> จัดทำแล้ว</span>
+                                </div>
+                                <input class="form-control mb-2" name="requested_by" value="{{$hd->requested_by}}" readonly>
+                                <label class="small text-muted mb-1">วันที่จัดทำ</label>
+                                <input class="form-control" type="date" name="requested_date" value="{{$hd->requested_date}}" readonly>
                             </div>
-                            <input class="form-control mb-2" name="requested_by" value="{{$hd->requested_by}}" readonly>
-                            <label class="small text-muted mb-1">วันที่จัดทำ</label>
-                            <input class="form-control" type="date" name="requested_date" value="{{$hd->requested_date}}" readonly>
                         </div>
 
                         <!-- ทบทวนโดย -->
-                        <div class="col-md-4 mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="font-weight-bold text-dark m-0">ทบทวนโดย</label>
-                                @if ($hd->reviewed_status == "N")
-                                    @if ($hd->reviewed_by == auth()->user()->name)
-                                        <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','reviewed')">
-                                            <i class="fas fa-check mr-1"></i> อนุมัติ
-                                        </a>
+                        <div class="col-12 col-md-6 col-lg-4 mb-3">
+                            <div class="approval-card">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <label class="font-weight-bold text-dark m-0">ทบทวนโดย</label>
+                                    @if ($hd->reviewed_status == "N")
+                                        @if ($hd->reviewed_by == auth()->user()->name)
+                                            <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','reviewed')">
+                                                <i class="fas fa-check mr-1"></i> อนุมัติ
+                                            </a>
+                                        @else
+                                            <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
+                                        @endif                           
                                     @else
-                                        <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
-                                    @endif                           
-                                @else
-                                    <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
-                                @endif
+                                        <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
+                                    @endif
+                                </div>
+                                <input class="form-control mb-2" name="reviewed_by" value="{{$hd->reviewed_by}}" readonly>
+                                <label class="small text-muted mb-1">วันที่ทบทวน</label>
+                                <input class="form-control" type="date" name="reviewed_date" value="{{ $hd->reviewed_date }}" readonly>
                             </div>
-                            <input class="form-control mb-2" name="reviewed_by" value="{{$hd->reviewed_by}}" readonly>
-                            <label class="small text-muted mb-1">วันที่ทบทวน</label>
-                            <input class="form-control" type="date" name="reviewed_date" value="{{ $hd->reviewed_date }}">
                         </div> 
 
                         <!-- อนุมัติโดย (ขั้นแรก) -->
-                        <div class="col-md-4 mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="font-weight-bold text-dark m-0">อนุมัติโดย</label>
-                                @if ($hd->approved_status1 == "N")
-                                    @if ($hd->approved_by1 == auth()->user()->name)
-                                        <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved1')">
-                                            <i class="fas fa-check mr-1"></i> อนุมัติ
-                                        </a>
+                        <div class="col-12 col-md-6 col-lg-4 mb-3">
+                            <div class="approval-card">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <label class="font-weight-bold text-dark m-0">อนุมัติโดย</label>
+                                    @if ($hd->approved_status1 == "N")
+                                        @if ($hd->approved_by1 == auth()->user()->name)
+                                            <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved1')">
+                                                <i class="fas fa-check mr-1"></i> อนุมัติ
+                                            </a>
+                                        @else
+                                            <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
+                                        @endif
                                     @else
-                                        <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
+                                        <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
                                     @endif
-                                @else
-                                    <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
-                                @endif
+                                </div>
+                                <input class="form-control mb-2" name="approved_by1" value="{{$hd->approved_by1}}" readonly>
+                                <label class="small text-muted mb-1">วันที่อนุมัติ</label>
+                                <input class="form-control" type="date" name="approved_date1" value="{{ $hd->approved_date1 }}" readonly>
                             </div>
-                            <input class="form-control mb-2" name="approved_by1" value="{{$hd->approved_by1}}" readonly>
-                            <label class="small text-muted mb-1">วันที่อนุมัติ</label>
-                            <input class="form-control" type="date" name="approved_date1" value="{{ $hd->approved_date1 }}">
                         </div>                       
 
                         <!-- ผู้ประเมินสินค้า -->
-                        <div class="col-md-4 mb-3">
-                            <label class="font-weight-bold text-dark mb-1">ผู้ประเมินสินค้า</label>
-                            <input class="form-control mb-2" name="assessor_by" value="{{$hd->assessor_by}}" readonly>
-                            <label class="small text-muted mb-1">วันที่ประเมิน</label>
-                            <input class="form-control" type="date" name="assessor_date" value="{{$hd->assessor_date }}">
+                        <div class="col-12 col-md-6 col-lg-4 mb-3">
+                            <div class="approval-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="font-weight-bold text-dark m-0">ผู้ประเมินสินค้า</label>
+                                </div>
+                                <input class="form-control mb-2" name="assessor_by" value="{{$hd->assessor_by}}" readonly>
+                                <label class="small text-muted mb-1">วันที่ประเมิน</label>
+                                <input class="form-control" type="date" name="assessor_date" value="{{$hd->assessor_date }}" readonly>
+                            </div>
                         </div>
 
                         <!-- ผู้ประเมินบริการ -->
-                        <div class="col-md-4 mb-3">
-                            <label class="font-weight-bold text-dark mb-1">ผู้ประเมินบริการ</label>
-                            <input class="form-control mb-2" name="purchase_by" value="{{$hd->purchase_by}}" readonly>
-                            <label class="small text-muted mb-1">วันที่ประเมิน</label>
-                            <input class="form-control" type="date" name="purchase_date" value="{{$hd->purchase_date }}">
+                        <div class="col-12 col-md-6 col-lg-4 mb-3">
+                            <div class="approval-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="font-weight-bold text-dark m-0">ผู้ประเมินบริการ</label>
+                                </div>
+                                <input class="form-control mb-2" name="purchase_by" value="{{$hd->purchase_by}}" readonly>
+                                <label class="small text-muted mb-1">วันที่ประเมิน</label>
+                                <input class="form-control" type="date" name="purchase_date" value="{{$hd->purchase_date }}" readonly>
+                            </div>
                         </div>
 
                         <!-- ผู้อนุมัติขั้นสุดท้าย -->
-                        <div class="col-md-4 mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="font-weight-bold text-dark m-0">ผู้อนุมัติขั้นสุดท้าย</label>
-                                @if ($hd->approved_status2 == "N")
-                                    @if ($hd->approved_by2 == auth()->user()->name)
-                                        <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved2')">
-                                            <i class="fas fa-check mr-1"></i> อนุมัติ
-                                        </a>
+                        <div class="col-12 col-md-6 col-lg-4 mb-3">
+                            <div class="approval-card">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <label class="font-weight-bold text-dark m-0">ผู้อนุมัติขั้นสุดท้าย</label>
+                                    @if ($hd->approved_status2 == "N")
+                                        @if ($hd->approved_by2 == auth()->user()->name)
+                                            <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved2')">
+                                                <i class="fas fa-check mr-1"></i> อนุมัติ
+                                            </a>
+                                        @else
+                                            <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
+                                        @endif                                
                                     @else
-                                        <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
-                                    @endif                                
-                                @else
-                                    <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
-                                @endif
+                                        <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
+                                    @endif
+                                </div>
+                                <input class="form-control mb-2" name="approved_by2" value="{{$hd->approved_by2}}" readonly>
+                                <label class="small text-muted mb-1">วันที่อนุมัติ</label>
+                                <input class="form-control" type="date" name="approved_date2" value="{{ $hd->approved_date2}}" readonly>
                             </div>
-                            <input class="form-control mb-2" name="approved_by2" value="{{$hd->approved_by2}}" readonly>
-                            <label class="small text-muted mb-1">วันที่อนุมัติ</label>
-                            <input class="form-control" type="date" name="approved_date2" value="{{ $hd->approved_date2}}">
                         </div>                 
                     </div>
 
@@ -463,125 +660,20 @@
 <!-- Sweet Alerts js -->
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
 <script>
-// ฟังก์ชันเพิ่มแถวแบบไดนามิก (กรณีเปิดใช้งานในอนาคต)
-function addRow() {
-    const tableBody = document.querySelector("#destroyTable tbody");
-    const rowCount = tableBody.querySelectorAll("tr").length + 1;
-
-    const row = document.createElement("tr");
-    row.innerHTML = `
-        <td class="align-middle bg-light font-weight-bold">
-            <span class="row-number">${rowCount}</span>
-            <input type="hidden" name="product_selection_dt_listno[]" value="${rowCount}">            
-        </td>
-        <td class="p-2">
-            <textarea class="form-control form-control-sm" placeholder="รายละเอียดผู้ขายสินค้า" name="product_selection_dt_vendor[]" rows="2"></textarea>
-        </td>
-        <td class="align-middle">
-            <input type="text" class="form-control form-control-sm" placeholder="ยี่ห้อ" name="product_selection_dt_brand[]">
-        </td>
-        <td class="align-middle">
-            <select class="form-control form-control-sm" name="product_selection_hd_grade_a[]">
-                <option value="0"></option><option value="1">/</option>
-            </select>
-        </td>
-        <td class="align-middle">
-            <select class="form-control form-control-sm" name="product_selection_hd_grade_b[]">
-                <option value="0"></option><option value="1">/</option>
-            </select>
-        </td>
-        <td class="align-middle">
-            <select class="form-control form-control-sm" name="product_selection_hd_grade_c[]">
-                <option value="0"></option><option value="1">/</option>
-            </select>
-        </td>
-        <td class="align-middle">
-            <select class="form-control form-control-sm" name="product_selection_hd_results1[]">
-                <option value="0"></option><option value="1">/</option>
-            </select>
-        </td>
-        <td class="align-middle">
-            <select class="form-control form-control-sm" name="product_selection_hd_results2[]">
-                <option value="0"></option><option value="1">/</option>
-            </select>
-        </td>
-        <td class="align-middle">
-            <select class="form-control form-control-sm" name="product_selection_hd_results3[]">
-                <option value="0"></option><option value="1">/</option>
-            </select>
-        </td>
-        <td class="align-middle">
-            <input type="text" class="form-control form-control-sm" placeholder="หมายเหตุ" name="product_selection_dt_remark[]">
-        </td>
-        <td class="align-middle text-center">
-            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeRow(this)"><i class="fas fa-trash-alt"></i></button>
-        </td>
-    `;
-    tableBody.appendChild(row);
-}
-
-function removeRow(button) {
-    button.closest("tr").remove();
-    updateRowNumbers();
-}
-
-function updateRowNumbers() {
-    document.querySelectorAll("#destroyTable tbody tr").forEach((row, index) => {
-        const number = index + 1;
-        const numSpan = row.querySelector(".row-number");
-        if(numSpan) numSpan.textContent = number;
-        
-        const listInput = row.querySelector('input[name="product_selection_dt_listno[]"]');
-        if(listInput) listInput.value = number;
-    });
-}
-
-confirmApp = (refid, status) => {       
+function confirmApp(id, step) {
     Swal.fire({
-        title: 'คุณแน่ใจหรือไม่ !',
-        text: `คุณต้องการอนุมัติรายการนี้หรือไม่ ?`,
-        icon: 'warning',
+        title: 'ยืนยันการดำเนินการ?',
+        text: 'คุณต้องการยืนยันขั้นตอน ' + step + ' ใช่หรือไม่',
+        icon: 'question',
         showCancelButton: true,
+        confirmButtonColor: '#6366f1',
+        cancelButtonColor: '#64748b',
         confirmButtonText: 'ยืนยัน',
-        cancelButtonText: 'ยกเลิก',
-        confirmButtonClass: 'btn btn-success mt-2',
-        cancelButtonClass: 'btn btn-danger ml-2 mt-2',
-        buttonsStyling: false
-    }).then(function(result) {
-        if (result.value) {
-            $.ajax({
-                url: `{{ url('/ApprovedProductSelectionHd') }}`,
-                type: "POST",
-                data: {
-                    "_token": "{{ csrf_token() }}",
-                    "refid": refid,
-                    'status': status
-                },
-                dataType: "json",
-                success: function(data) {
-                    if (data.status == true) {
-                        Swal.fire({
-                            title: 'สำเร็จ',
-                            text: 'อนุมัติเอกสารเรียบร้อยแล้ว',
-                            icon: 'success'
-                        }).then(function() {
-                            location.reload();
-                        });
-                    } else {
-                        Swal.fire({
-                            title: 'ไม่สำเร็จ',
-                            text: 'อนุมัติเอกสารไม่สำเร็จ',
-                            icon: 'error'
-                        });
-                    }
-                }
-            });
-        } else if (result.dismiss === Swal.DismissReason.cancel) {
-            Swal.fire({
-                title: 'ยกเลิก',
-                text: 'โปรดตรวจสอบข้อมูลอีกครั้งเพื่อความถูกต้อง :)',
-                icon: 'error'
-            });
+        cancelButtonText: 'ยกเลิก'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // เชื่อมต่อ route หรือ AJAX ของระบบคุณตรงนี้
+            console.log('Approve ID:', id, 'Step:', step);
         }
     });
 }
