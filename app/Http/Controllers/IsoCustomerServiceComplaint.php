@@ -17,10 +17,25 @@ class IsoCustomerServiceComplaint extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $hd = CustomerserviceComplaintHd::where('customerservice_complaint_hds_flag',true)->get();
-        return view('iso.customerservice-complaint-list', compact('hd'));
+        $startDate = $request->input('start_date');
+        $endDate = $request->input('end_date');
+
+        $query = CustomerserviceComplaintHd::with('details')
+            ->where('customerservice_complaint_hds_flag', true);
+
+        if ($startDate && $endDate) {
+            $query->whereBetween('customer_notice_date', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $query->whereDate('customer_notice_date', '>=', $startDate);
+        } elseif ($endDate) {
+            $query->whereDate('customer_notice_date', '<=', $endDate);
+        }
+
+        $hd = $query->orderBy('customer_notice_date', 'desc')->get();
+
+        return view('iso.customerservice-complaint-list', compact('hd', 'startDate', 'endDate'));
     }
 
     /**

@@ -145,6 +145,7 @@
                         <table id="tb_job" class="table modern-table text-center w-100">
                             <thead>  
                                 <tr>      
+                                    <th>Status</th>      
                                     <th>Document No.</th>          
                                     <th>Name</th>  
                                     <th>Rev.</th>   
@@ -157,6 +158,7 @@
                             <tbody> 
                                 @foreach ($hd as $item)
                                     <tr>
+                                        <td>{{ $item->document_status }}</td>
                                         <td>{{ $item->document_no }}</td>  
                                         <td>{{ $item->document_name }}</td>  
                                         <td>{{ $item->revision }}</td>  

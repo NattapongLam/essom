@@ -30,7 +30,9 @@ class IsoInternalAuditReport extends Controller
      */
     public function create()
     {
-        $hd = InternalauditMasterHd::where('internalaudit_master_hds_flag',true)->get();
+        $hd = InternalauditMasterHd::where('internalaudit_master_hds_flag',true)
+        ->where('document_status','พร้อมใช้งาน')
+        ->get();
         return view('iso.internalaudit-report-create', compact('hd'));
     }
 
