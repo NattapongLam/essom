@@ -164,10 +164,32 @@
                                 <i class="fas fa-plus"></i> เพิ่มเอกสาร
                             </a>
                         </div>
-                    </div>
+                    </div>                   
                 </div>
 
-                <div class="card-body p-4">             
+                <div class="card-body p-4"> 
+                    <form method="GET" action="{{ url()->current() }}" class="row mb-4 align-items-end bg-light p-3 rounded" style="border: 1px solid #e2e8f0;">
+                        <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                            <label for="start_date" class="font-weight-bold text-muted" style="font-size: 0.85rem;">
+                                <i class="far fa-calendar-alt mr-1 text-primary"></i> ตั้งแต่วันที่ (ลูกค้าแจ้ง)
+                            </label>
+                            <input type="date" id="start_date" name="start_date" value="{{ $startDate ?? '' }}" class="form-control form-control-sm" style="border-radius: 8px; height: 38px;">
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                            <label for="end_date" class="font-weight-bold text-muted" style="font-size: 0.85rem;">
+                                <i class="far fa-calendar-alt mr-1 text-primary"></i> ถึงวันที่
+                            </label>
+                            <input type="date" id="end_date" name="end_date" value="{{ $endDate ?? '' }}" class="form-control form-control-sm" style="border-radius: 8px; height: 38px;">
+                        </div>
+                        <div class="col-md-4 col-sm-12 d-flex gap-2" style="gap: 0.5rem;">
+                            <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--indigo-primary); border-color: var(--indigo-primary); border-radius: 8px; height: 38px; padding: 0 1.2rem;">
+                                <i class="fas fa-search mr-1"></i> ค้นหา
+                            </button>
+                            <a href="{{ url()->current() }}" class="btn btn-sm btn-secondary d-inline-flex align-items-center" style="border-radius: 8px; height: 38px; padding: 0 1rem;">
+                                <i class="fas fa-sync-alt mr-1"></i> ล้างค่า
+                            </a>
+                        </div>
+                    </form>            
                     <div class="table-responsive">
                         <table id="tb_job" class="table modern-table text-center w-100">
                             <thead>
@@ -175,7 +197,11 @@
                                     <th>สถานะ</th>
                                     <th>วันที่ลูกค้าแจ้ง</th>
                                     <th>เลขที่ใบแจ้ง</th>
+                                    <th>กลุ่ม</th>
                                     <th>ลูกค้า/สาขา</th>
+                                    <th>สินค้า</th>
+                                    <th>อาการ</th>
+                                    <th></th>
                                     <th>ผู้ติดต่อ</th>
                                     <th>ผู้บันทึก</th>
                                     <th>แก้ไข</th>
@@ -210,7 +236,41 @@
                                         </td>
                                         <td>{{$item->customer_notice_date}}</td>
                                         <td>{{$item->notice_no}}</td>
+                                        <td>{{$item->customerservice_complaint_hds_group}}</td>
                                         <td>{{$item->customer_name}}</td>
+                                        <td>
+                                            @php
+                                                $productCodes = $item->details->pluck('product_code')->filter()->unique();
+                                            @endphp
+
+                                            @if ($productCodes->isNotEmpty())
+                                                @foreach ($productCodes as $code)
+                                                    <span class="badge badge-light border text-dark mb-1">{{ $code }}</span>
+                                                @endforeach
+                                            @else
+                                                <span class="text-muted">-</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @php
+                                                $initialSymptom = $item->details->pluck('initial_symptom')->filter()->unique();
+                                            @endphp
+
+                                            @if ($initialSymptom->isNotEmpty())
+                                                @foreach ($initialSymptom as $symptom)
+                                                    <span class="badge badge-light border text-dark mb-1">{{ $symptom }}</span>
+                                                @endforeach
+                                            @else
+                                                <span class="text-muted">-</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if ($item->evaluation_round == "ออกใบ CAR")
+                                                CAR
+                                            @else
+                                                ซ่อม
+                                            @endif
+                                        </td>
                                         <td>
                                             {{$item->contact_person}}<br>
                                             ({{$item->telephone}})

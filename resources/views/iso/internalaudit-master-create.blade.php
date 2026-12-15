@@ -138,32 +138,20 @@
 
                     <div class="card-body p-4">      
                         <!-- Header Information Form -->
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-3">
+                        <div class="row g-1 mb-2">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="font-weight-bold text-dark mb-1">Refer to Standard Document No.</label>
                                     <input class="form-control" type="text" name="document_no" placeholder="ระบุเลขที่เอกสารอ้างอิง">
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="font-weight-bold text-dark mb-1">Name</label>
                                     <input class="form-control" type="text" name="document_name" placeholder="ระบุชื่อเอกสาร/กระบวนการ">
                                 </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label class="font-weight-bold text-dark mb-1">Rev.</label>
-                                    <input class="form-control" type="text" name="revision" placeholder="เช่น 00, 01">
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label class="font-weight-bold text-dark mb-1">Effective Date</label>
-                                    <input class="form-control" type="date" name="effective_date" value="{{ date('Y-m-d') }}">
-                                </div>
-                            </div>
-                            <div class="col-md-2">
+                            </div>                           
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="font-weight-bold text-dark mb-1">Type</label>
                                     <select class="form-control" name="document_type">
@@ -173,7 +161,29 @@
                                 </div>
                             </div>
                         </div>
-
+                        <div class="row g-1 mb-2">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="font-weight-bold text-dark mb-1">Status</label>
+                                    <select class="form-control" name="document_status">
+                                            <option value="เอกสารร่าง">เอกสารร่าง</option>
+                                            <option value="พร้อมใช้งาน">พร้อมใช้งาน</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="font-weight-bold text-dark mb-1">Rev.</label>
+                                    <input class="form-control" type="text" name="revision" placeholder="เช่น 00, 01">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="font-weight-bold text-dark mb-1">Effective Date</label>
+                                    <input class="form-control" type="date" name="effective_date" value="{{ date('Y-m-d') }}">
+                                </div>
+                            </div>
+                        </div>
                         <!-- Table Section Header -->
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h6 class="m-0 font-weight-bold text-dark">รายการตรวจสอบ (Checklist Items)</h6>
