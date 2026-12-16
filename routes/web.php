@@ -353,6 +353,7 @@ Route::group([
 ],function(){
     Route::resource('/itservice-requests' , App\Http\Controllers\IsoItServiceRequest::class);
     Route::post('/cancelItserviceRequests' , [App\Http\Controllers\IsoItServiceRequest::class , 'cancelItserviceRequests']);
+    Route::post('/approveItserviceRequests', [App\Http\Controllers\IsoItServiceRequest::class , 'confirmApproved'])->name('itservice-requests.approve');
 });
 Route::group([
     'middleware' =>  ['auth','permission:iso-itloanreturn']

@@ -137,10 +137,13 @@
                             <a href="{{ route('internalaudit-reports.create') }}" class="btn-indigo-add mb-2 mb-md-0">
                                 <i class="fas fa-plus"></i> เพิ่มเอกสาร
                             </a>
-                            &nbsp;
-                            <a href="{{ route('internalaudit-masters.index') }}" class="btn-indigo-add">
-                                <i class="fas fa-cog"></i> ตั้งค่ารายการตรวจสอบ
-                            </a>
+                            @if (auth()->user()->code == "44063004")
+                                &nbsp;
+                                <a href="{{ route('internalaudit-masters.index') }}" class="btn-indigo-add">
+                                    <i class="fas fa-cog"></i> ตั้งค่ารายการตรวจสอบ
+                                </a> 
+                            @endif
+                            
                         </div>
                     </div>
                 </div>

@@ -182,4 +182,56 @@ class IsoItServiceRequest extends Controller
             'message' => 'ยกเลิกเอกสารเรียบร้อยแล้ว'
         ]);    
     }
+    
+    public function confirmApproved(Request $request)
+    {
+        $request->validate([
+            'refid' => 'required',
+            'approved_date' => 'required|date',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            // ค้นหารายการตาม Primary Key (หาก PK ไม่ใช่ id ให้ใช้ ->where('itservice_requests_id', $request->refid)->firstOrFail())
+            $item = ItserviceRequest::where('itservice_requests_id', $request->refid)->first();
+
+            if (!$item) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'ไม่พบข้อมูลรายการที่ต้องการอนุมัติ'
+                ], 404);
+            }
+
+            // ป้องกันการอนุมัติซ้ำ
+            if (!empty($item->approved_at)) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'รายการนี้ได้รับการอนุมัติไปแล้ว'
+                ], 400);
+            }
+
+            // ปรับชื่อคอลัมน์ให้ตรงกับตารางจริงในฐานข้อมูลของคุณ
+            $item->approved_date = Carbon::parse($request->approved_date)->format('Y-m-d');
+            $item->approved_at   = Auth::user()->name ?? Auth::user()->username ?? now()->format('Y-m-d H:i:s');
+            // หากมีฟิลด์เปลี่ยนสถานะเอกสาร เช่น docs_status สามารถเปิดใช้งานบรรทัดด้านล่างได้
+            // $item->docs_status = 'Y';
+            // $item->operator_date = $item->operator_date ?? Carbon::parse($request->approved_date)->format('Y-m-d');
+
+            $item->save();
+
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'บันทึกการอนุมัติเรียบร้อยแล้ว'
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status' => false,
+                'message' => 'เกิดข้อผิดพลาดในการบันทึกข้อมูล: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }
