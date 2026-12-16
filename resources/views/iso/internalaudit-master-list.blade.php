@@ -2,6 +2,7 @@
 
 @section('content')
 <link href="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('assets/plugins/select2/css/select2.min.css') }}" rel="stylesheet" type="text/css" />
 
 <style>
     /* Custom Indigo Modern Theme */
@@ -120,10 +121,29 @@
         border-radius: 6px !important;
         font-size: 0.85rem !important;
     }
+
+    /* Select2 inside SweetAlert2 */
+    .swal2-container .select2-container {
+        width: 100% !important;
+        text-align: left;
+    }
+    .swal2-container .select2-selection--single {
+        height: 38px !important;
+        display: flex !important;
+        align-items: center !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 0.25rem !important;
+    }
+    .swal2-container .select2-selection__arrow {
+        height: 36px !important;
+    }
+    .select2-container--open {
+        z-index: 99999 !important;
+    }
 </style>
 
 <div class="container-fluid py-4">
-    <div class="row">  
+    <div class="row">
         <div class="col-12">
             <div class="card custom-card">
                 <div class="card-header custom-card-header">
@@ -140,45 +160,53 @@
                     </div>
                 </div>
 
-                <div class="card-body p-4">            
+                <div class="card-body p-4">
                     <div class="table-responsive">
                         <table id="tb_job" class="table modern-table text-center w-100">
-                            <thead>  
-                                <tr>      
-                                    <th>Status</th>      
-                                    <th>Document No.</th>          
-                                    <th>Name</th>  
-                                    <th>Rev.</th>   
-                                    <th>Effective Date</th>   
-                                    <th>Type</th>   
-                                    <th>Agency</th>   
-                                    <th>แก้ไข</th>    
-                                    <th>ลบ</th>                                                         
-                                </tr>                     
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Document No.</th>
+                                    <th>Name</th>
+                                    <th>Rev.</th>
+                                    <th>Effective Date</th>
+                                    <th>Type</th>
+                                    <th>Agency</th>
+                                    <th>รายการตรวจ</th>
+                                    <th>แก้ไข</th>
+                                    <th>ลบ</th>
+                                </tr>
                             </thead>
-                            <tbody> 
+                            <tbody>
                                 @foreach ($hd as $item)
                                     <tr>
                                         <td>{{ $item->document_status }}</td>
-                                        <td>{{ $item->document_no }}</td>  
-                                        <td>{{ $item->document_name }}</td>  
-                                        <td>{{ $item->revision }}</td>  
-                                        <td>{{ $item->effective_date }}</td>  
-                                        <td>{{ $item->document_type }}</td>  
-                                        <td>{{ $item->document_agency }}</td>  
+                                        <td>{{ $item->document_no }}</td>
+                                        <td>{{ $item->document_name }}</td>
+                                        <td>{{ $item->revision }}</td>
+                                        <td>{{ $item->effective_date }}</td>
+                                        <td>{{ $item->document_type }}</td>
+                                        <td>{{ $item->document_agency }}</td>
+                                        <td>
+                                            <a href="javascript:void(0)" class="btn btn-sm btn-info action-btn text-white" style="background-color: #0ea5e9;"
+                                                onclick="openAuditModal('{{ $item->internalaudit_master_hds_id }}', '{{ $item->auditor_name ?? '' }}', '{{ $item->audit_start_date ?? '' }}', '{{ $item->audit_end_date ?? '' }}')"
+                                                title="รายการตรวจ">
+                                                <i class="fas fa-clipboard-check"></i>
+                                            </a>
+                                        </td>
                                         <td>
                                             <a href="{{ route('internalaudit-masters.edit', $item->internalaudit_master_hds_id) }}" class="btn btn-sm btn-warning action-btn text-white" style="background-color: #f59e0b;" title="แก้ไข">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                        </td>                                      
+                                        </td>
                                         <td>
-                                            <a href="javascript:void(0)" class="btn btn-danger btn-sm action-btn" style="background-color: #ef4444;"  
+                                            <a href="javascript:void(0)" class="btn btn-danger btn-sm action-btn" style="background-color: #ef4444;"
                                                 onclick="confirmDel('{{ $item->internalaudit_master_hds_id }}')" title="ลบ">
                                                 <i class="fas fa-trash-alt"></i>
                                             </a>
                                         </td>
                                     </tr>
-                                @endforeach                      
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -191,8 +219,26 @@
 
 @push('scriptjs')
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+<script src="{{ asset('assets/plugins/select2/js/select2.min.js') }}"></script>
 
 <script>
+const employees = @json($emp ?? []);
+
+function buildAuditorOptions(selectedValue = '') {
+    let html = '<option value="">-- เลือกผู้ตรวจ --</option>';
+    employees.forEach(emp => {
+        // ปรับชื่อคอลัมน์ให้ตรงกับตาราง ms_employee เช่น ms_employee_name, ms_employee_code หรือ id
+        const empValue = String(emp.ms_employee_fullname ?? emp.ms_employee_fullname ?? emp.ms_employee_id ?? '');
+        const empCode  = emp.ms_employee_code ? `${emp.ms_employee_code} - ` : '';
+        const empName  = emp.ms_employee_fullname ?? emp.ms_employee_fullname ?? '';
+        const empText  = `${empCode}${empName}`;
+        const isSelected = (String(selectedValue) === empValue || String(selectedValue) === empName) ? 'selected' : '';
+
+        html += `<option value="${empValue}" ${isSelected}>${empText}</option>`;
+    });
+    return html;
+}
+
 $(document).ready(function() {
     $('#tb_job').DataTable({
         "pageLength": 50,
@@ -208,11 +254,207 @@ $(document).ready(function() {
             [0, "asc"]
         ],
         pagingType: "full_numbers",
-        bSort: true    
+        bSort: true
     });
 });
 
-function confirmDel(refid) {      
+function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '') {
+    const now = new Date();
+    const offset = now.getTimezoneOffset();
+    const today = new Date(now.getTime() - (offset * 60 * 1000)).toISOString().split('T')[0];
+
+    const defaultStart = startDate || today;
+    const defaultEnd = endDate || today;
+
+    // รองรับข้อมูลเดิมทั้งแบบ Array และแบบข้อความคั่นด้วยเครื่องหมายจุลภาค
+    const existingAuditors = Array.isArray(selectedAuditor)
+        ? selectedAuditor.map(String)
+        : String(selectedAuditor || '').split(',').map(s => s.trim()).filter(Boolean);
+
+    const opt1 = buildAuditorOptions(existingAuditors[0] || '');
+    const opt2 = buildAuditorOptions(existingAuditors[1] || '');
+    const opt3 = buildAuditorOptions(existingAuditors[2] || '');
+    const opt4 = buildAuditorOptions(existingAuditors[3] || '');
+
+    Swal.fire({
+        title: 'กำหนดรายการตรวจ',
+        html: `
+            <div class="text-left mt-3">
+                <div class="row">
+                    <div class="col-md-12 form-group mb-3">
+                        <label for="swal-auditor-1" class="font-weight-bold mb-1">
+                            ผู้ตรวจคนที่ 1 <span class="text-danger">*</span>
+                        </label>
+                        <select id="swal-auditor-1" class="form-control auditor-select2">
+                            ${opt1}
+                        </select>
+                    </div>
+                    <div class="col-md-12 form-group mb-3">
+                        <label for="swal-auditor-2" class="font-weight-bold mb-1">
+                            ผู้ตรวจคนที่ 2
+                        </label>
+                        <select id="swal-auditor-2" class="form-control auditor-select2">
+                            ${opt2}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 form-group mb-3">
+                        <label for="swal-auditor-3" class="font-weight-bold mb-1">
+                            ผู้ตรวจคนที่ 3
+                        </label>
+                        <select id="swal-auditor-3" class="form-control auditor-select2">
+                            ${opt3}
+                        </select>
+                    </div>
+                    <div class="col-md-12 form-group mb-3">
+                        <label for="swal-auditor-4" class="font-weight-bold mb-1">
+                            ผู้ตรวจคนที่ 4
+                        </label>
+                        <select id="swal-auditor-4" class="form-control auditor-select2">
+                            ${opt4}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="swal-audit-start" class="font-weight-bold mb-1">
+                            วันที่ตรวจ <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" id="swal-audit-start" class="form-control" value="${defaultStart}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="swal-audit-end" class="font-weight-bold mb-1">
+                            ถึงวันที่ตรวจ <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" id="swal-audit-end" class="form-control" value="${defaultEnd}">
+                    </div>
+                </div>
+            </div>
+        `,
+        icon: 'info',
+        width: '620px',
+        showCancelButton: true,
+        confirmButtonText: 'บันทึก',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#4f46e5',
+        cancelButtonColor: '#64748b',
+        didOpen: () => {
+            $('.auditor-select2').select2({
+                placeholder: '-- เลือกผู้ตรวจ --',
+                allowClear: true,
+                dropdownParent: $('.swal2-container')
+            });
+        },
+        preConfirm: () => {
+            const a1 = $('#swal-auditor-1').val() || '';
+            const a2 = $('#swal-auditor-2').val() || '';
+            const a3 = $('#swal-auditor-3').val() || '';
+            const a4 = $('#swal-auditor-4').val() || '';
+
+            const auditStart = document.getElementById('swal-audit-start').value;
+            const auditEnd = document.getElementById('swal-audit-end').value;
+
+            if (!a1) {
+                Swal.showValidationMessage('กรุณาเลือกผู้ตรวจคนที่ 1');
+                return false;
+            }
+
+            const selectedList = [a1, a2, a3, a4].filter(Boolean);
+            const uniqueList = [...new Set(selectedList)];
+            if (uniqueList.length !== selectedList.length) {
+                Swal.showValidationMessage('ไม่สามารถเลือกผู้ตรวจซ้ำกันในช่องที่ 1–4 ได้');
+                return false;
+            }
+
+            if (!auditStart) {
+                Swal.showValidationMessage('กรุณาเลือกวันที่ตรวจ');
+                return false;
+            }
+            if (!auditEnd) {
+                Swal.showValidationMessage('กรุณาเลือกถึงวันที่ตรวจ');
+                return false;
+            }
+            if (auditEnd < auditStart) {
+                Swal.showValidationMessage('ถึงวันที่ตรวจ ต้องไม่น้อยกว่าวันที่ตรวจ');
+                return false;
+            }
+
+            return {
+                auditor_1: a1,
+                auditor_2: a2,
+                auditor_3: a3,
+                auditor_4: a4,
+                auditors: selectedList,
+                auditor_name: selectedList.join(', '),
+                audit_start_date: auditStart,
+                audit_end_date: auditEnd
+            };
+        }
+    }).then(function(result) {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'กำลังบันทึกข้อมูล...',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            $.ajax({
+                url: `{{ url('/saveInternalauditSchedule') }}`,
+                type: "POST",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    "refid": refid,
+                    "auditor_1": result.value.auditor_1,
+                    "auditor_2": result.value.auditor_2,
+                    "auditor_3": result.value.auditor_3,
+                    "auditor_4": result.value.auditor_4,
+                    "auditors": result.value.auditors,
+                    "auditor_name": result.value.auditor_name,
+                    "audit_start_date": result.value.audit_start_date,
+                    "audit_end_date": result.value.audit_end_date
+                },
+                dataType: "json",
+                success: function(data) {
+                    if (data.status == true) {
+                        Swal.fire({
+                            title: 'สำเร็จ',
+                            text: data.message || 'บันทึกข้อมูลรายการตรวจเรียบร้อยแล้ว',
+                            icon: 'success',
+                            confirmButtonColor: '#6366f1'
+                        }).then(function() {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'ไม่สำเร็จ',
+                            text: data.message || 'ไม่สามารถบันทึกข้อมูลได้',
+                            icon: 'error',
+                            confirmButtonColor: '#6366f1'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: msg,
+                        icon: 'error',
+                        confirmButtonColor: '#6366f1'
+                    });
+                }
+            });
+        }
+    });
+}
+
+function confirmDel(refid) {
     Swal.fire({
         title: 'คุณแน่ใจหรือไม่ !',
         text: `คุณต้องการลบรายการนี้หรือไม่ ?`,
@@ -244,7 +486,7 @@ function confirmDel(refid) {
                         });
                     } else {
                         Swal.fire({
-                            title: 'ไม่สำเร็จ', 
+                            title: 'ไม่สำเร็จ',
                             text: 'ยกเลิกเอกสารไม่สำเร็จ',
                             icon: 'error',
                             confirmButtonColor: '#6366f1'
