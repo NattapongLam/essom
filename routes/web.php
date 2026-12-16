@@ -411,6 +411,7 @@ Route::post('/cancelInternalauditreport' , [App\Http\Controllers\IsoInternalAudi
 Route::resource('/internalaudit-masters' , App\Http\Controllers\IsoInternalAuditMaster::class);
 Route::post('/cancelInternalauditmaster' , [App\Http\Controllers\IsoInternalAuditMaster::class , 'cancelInternalauditmaster']);
 Route::get('/get-internalaudit-master-details/{id}', [App\Http\Controllers\IsoInternalAuditMaster::class, 'getDetails']);
+Route::post('/saveInternalauditSchedule', [App\Http\Controllers\IsoInternalAuditMaster::class, 'saveSchedule'])->name('internalaudit-masters.save-schedule');
 });
 Route::group([
     'middleware' =>  ['auth','permission:iso-managementreview']

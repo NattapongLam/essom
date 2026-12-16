@@ -19,7 +19,8 @@ class IsoInternalAuditMaster extends Controller
     public function index()
     {
         $hd = InternalauditMasterHd::where('internalaudit_master_hds_flag',true)->get();
-        return view('iso.internalaudit-master-list', compact('hd'));
+        $emp = DB::table('ms_employee')->where('ms_employee_flag',true)->get();
+        return view('iso.internalaudit-master-list', compact('hd','emp'));
     }
 
     /**
@@ -196,5 +197,74 @@ class IsoInternalAuditMaster extends Controller
             'status' => true,
             'data' => $details
         ]);
+    }
+    public function saveSchedule(Request $request)
+    {
+        $request->validate([
+            'refid' => 'required',
+            'auditor_1' => 'required|string|max:255',
+            'auditor_2' => 'nullable|string|max:255',
+            'auditor_3' => 'nullable|string|max:255',
+            'auditor_4' => 'nullable|string|max:255',
+            'audit_start_date' => 'required|date',
+            'audit_end_date' => 'required|date|after_or_equal:audit_start_date',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            // ตรวจสอบว่ามีเอกสารหัวในตารางหลักอยู่จริง (หากตารางหลักใช้ชื่ออื่นให้ปรับตามจริง)
+            $hd = DB::table('internalaudit_master_hds')
+                ->where('internalaudit_master_hds_id', $request->refid)
+                ->first();
+
+            if (!$hd) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'ไม่พบข้อมูลเอกสารที่ต้องการบันทึก'
+                ], 404);
+            }
+
+            $personAt = auth()->user()->name;
+
+            $payload = [
+                'internalaudit_master_hds_id' => $request->refid,
+                'auditor_1'                   => $request->auditor_1,
+                'auditor_2'                   => $request->auditor_2 ?: null,
+                'auditor_3'                   => $request->auditor_3 ?: null,
+                'auditor_4'                   => $request->auditor_4 ?: null,
+                'audit_start'                 => Carbon::parse($request->audit_start_date)->format('Y-m-d'),
+                'audit_end'                   => Carbon::parse($request->audit_end_date)->format('Y-m-d'),
+                'update_at'                   => now(),
+                'person_at'                   => $personAt,
+            ];
+
+            // หากต้องการให้บันทึกแถวใหม่ทุกครั้ง ให้ใช้ DB::table('internalaudit_schedule')->insert($payload);
+            // หากต้องการอัปเดตแถวเดิมของเอกสารนี้ (หรือเพิ่มใหม่ถ้ายังไม่มี) ให้ใช้ updateOrInsert ด้านล่าง
+            $existing = DB::table('internalaudit_schedule')
+                ->where('internalaudit_master_hds_id', $request->refid)
+                ->first();
+
+            if ($existing) {
+                DB::table('internalaudit_schedule')
+                    ->where('internalaudit_master_hds_id', $request->refid)
+                    ->update($payload);
+            } else {
+                DB::table('internalaudit_schedule')->insert($payload);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'บันทึกข้อมูลรายการตรวจเรียบร้อยแล้ว'
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status' => false,
+                'message' => 'เกิดข้อผิดพลาด: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }
