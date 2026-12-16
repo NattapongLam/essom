@@ -151,19 +151,7 @@
                                     <label class="font-weight-bold text-dark mb-1">Name</label>
                                     <input class="form-control" type="text" name="document_name" placeholder="ระบุชื่อเอกสาร/กระบวนการ" value="{{ $hd->document_name }}">
                                 </div>
-                            </div>                           
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label class="font-weight-bold text-dark mb-1">Type</label>
-                                    <select class="form-control" name="document_type">
-                                        <option value="{{$hd->document_type}}">{{$hd->document_type}}</option>
-                                        <option value="สำนักงาน">สำนักงาน</option>
-                                        <option value="โรงงาน">โรงงาน</option>
-                                    </select>
-                                </div>
                             </div>
-                        </div>
-                        <div class="row g-1 mb-2">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="font-weight-bold text-dark mb-1">Status</label>
@@ -173,14 +161,42 @@
                                             <option value="พร้อมใช้งาน">พร้อมใช้งาน</option>
                                     </select>
                                 </div>
+                            </div>                                                      
+                        </div>
+                        <div class="row g-1 mb-2">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="font-weight-bold text-dark mb-1">Type</label>
+                                    <select class="form-control" name="document_type">
+                                        <option value="{{$hd->document_type}}">{{$hd->document_type}}</option>
+                                        <option value="สำนักงาน">สำนักงาน</option>
+                                        <option value="โรงงาน">โรงงาน</option>
+                                    </select>
+                                </div>
                             </div>
-                            <div class="col-md-4">
+                             <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="font-weight-bold text-dark mb-1">Agency</label>
+                                    <select class="form-control" name="document_agency">
+                                        <option value="{{$hd->document_agency}}">{{$hd->document_agency}}</option>
+                                        <option value="การศึกษาต่างประเทศ">การศึกษาต่างประเทศ</option>
+                                        <option value="การศึกษาในประเทศ">การศึกษาในประเทศ</option>
+                                        <option value="สโตร์">สโตร์</option>
+                                        <option value="บริหารสำนักงาน">บริหารสำนักงาน</option>
+                                        <option value="อุตสาหกรรม">อุตสาหกรรม</option>
+                                        <option value="บริหารโรงงาน">บริหารโรงงาน</option>
+                                        <option value="บริหารการผลิต">บริหารการผลิต</option>
+                                        <option value="กระบวนการผลิต">กระบวนการผลิต</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="font-weight-bold text-dark mb-1">Rev.</label>
                                     <input class="form-control" type="text" name="revision" placeholder="เช่น 00, 01" value="{{ $hd->revision }}">
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="font-weight-bold text-dark mb-1">Effective Date</label>
                                     <input class="form-control" type="date" name="effective_date" value="{{ $hd->effective_date }}">

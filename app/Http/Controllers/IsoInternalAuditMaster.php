@@ -58,6 +58,7 @@ class IsoInternalAuditMaster extends Controller
             'updated_at' => Carbon::now(),
             'document_type' => $request->document_type,
             'document_status' => $request->document_status,
+            'document_agency' => $request->document_agency,
         ];
         try {
             DB::beginTransaction();
@@ -136,6 +137,7 @@ class IsoInternalAuditMaster extends Controller
                     'person_at' => auth()->user()->name ?? null,
                     'document_type' => $request->document_type,
                     'document_status' => $request->document_status,
+                    'document_agency' => $request->document_agency,
                 ]);
                 InternalauditMasterDt::where('internalaudit_master_hds_id', $id)->delete();
                 if ($request->has('audit') && is_array($request->audit)) {

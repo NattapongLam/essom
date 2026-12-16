@@ -570,6 +570,9 @@
                                         @endif                           
                                     @else
                                         <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
+                                         <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','reviewed')">
+                                                <i class="fas fa-check mr-1"></i> อนุมัติ
+                                            </a>
                                     @endif
                                 </div>
                                 <input class="form-control mb-2" name="reviewed_by" value="{{$hd->reviewed_by}}" readonly>
@@ -592,14 +595,22 @@
                                     <label class="font-weight-bold text-dark m-0">อนุมัติโดย</label>
                                     @if ($hd->approved_status1 == "N")
                                         @if ($hd->approved_by1 == auth()->user()->name)
-                                            <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved1')">
-                                                <i class="fas fa-check mr-1"></i> อนุมัติ
-                                            </a>
+                                            @if ($hd->reviewed_status == "Y")
+                                                <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved1')">
+                                                    <i class="fas fa-check mr-1"></i> อนุมัติ
+                                                </a> 
+                                            @endif
+                                           
                                         @else
                                             <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
                                         @endif
                                     @else
                                         <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
+                                        @if ($hd->reviewed_status == "Y")
+                                                <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved1')">
+                                                    <i class="fas fa-check mr-1"></i> อนุมัติ
+                                                </a> 
+                                            @endif
                                     @endif
                                 </div>
                                 <input class="form-control mb-2" name="approved_by1" value="{{$hd->approved_by1}}" readonly>
@@ -646,14 +657,21 @@
                                     <label class="font-weight-bold text-dark m-0">ผู้อนุมัติขั้นสุดท้าย</label>
                                     @if ($hd->approved_status2 == "N")
                                         @if ($hd->approved_by2 == auth()->user()->name)
+                                            @if ($hd->reviewed_status == "Y" && $hd->approved_status1 == "Y")
                                             <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved2')">
                                                 <i class="fas fa-check mr-1"></i> อนุมัติ
                                             </a>
+                                            @endif     
                                         @else
                                             <span class="badge-modern badge-modern-warning"><i class="fas fa-clock"></i> รอดำเนินการ</span>
                                         @endif                                
                                     @else
                                         <span class="badge-modern badge-modern-success"><i class="fas fa-check-circle"></i> เรียบร้อย</span>
+                                        @if ($hd->reviewed_status == "Y" && $hd->approved_status1 == "Y")
+                                            <a href="javascript:void(0)" class="btn-action-indigo btn-sm" onclick="confirmApp('{{ $hd->product_selection_hd_id }}','approved2')">
+                                                <i class="fas fa-check mr-1"></i> อนุมัติ
+                                            </a>
+                                        @endif     
                                     @endif
                                 </div>
                                 <input class="form-control mb-2" name="approved_by2" value="{{$hd->approved_by2}}" readonly>

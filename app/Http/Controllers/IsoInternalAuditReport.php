@@ -64,7 +64,8 @@ class IsoInternalAuditReport extends Controller
             'docs_status' => "1",
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'document_type' => $hd->document_type
+            'document_type' => $hd->document_type,
+            'document_agency' => $hd->document_agency
         ];
         try {
             DB::beginTransaction();
@@ -157,7 +158,8 @@ class IsoInternalAuditReport extends Controller
                     'auditee_date' => $request->auditee_date,
                     'docs_status' => "1",
                     'updated_at' => Carbon::now(),
-                    'document_type' => $hd->document_type
+                    'document_type' => $hd->document_type,
+                    'document_agency' => $hd->document_agency
                 ]);
 
                 // 3. จัดการข้อมูล Detail (รายการตรวจสอบในตาราง)
