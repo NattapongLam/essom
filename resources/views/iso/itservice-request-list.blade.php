@@ -191,6 +191,7 @@
                                 <th>วัตถุประสงค์</th>
                                 <th>รายละเอียด</th>
                                 <th>ผู้ร้องขอ</th>
+                                <th>ผู้อนุมัติ</th>
                                 <th>แก้ไข</th>
                                 <th>อัพเดท</th>
                                 <th>ลบ</th>
@@ -229,6 +230,16 @@
                                     </td>
                                     <td>{{$item->itservice_requests_note}}</td>
                                     <td>{{$item->itservice_requests_person}}</td>
+                                    <td>
+                                        @if ($item->approved_at)
+                                            {{ $item->approved_at }} ({{ $item->approved_date }})
+                                        @else
+                                            <a href="javascript:void(0)" class="btn btn-success btn-sm action-btn"
+                                                onclick="confirmApproved('{{ $item->itservice_requests_id }}')" title="อนุมัติ">
+                                                <i class="fas fa-check"></i> อนุมัติ
+                                            </a>
+                                        @endif
+                                    </td>
                                     <td>
                                         <a href="{{route('itservice-requests.edit',$item->itservice_requests_id)}}" class="btn btn-sm btn-warning action-btn text-white" style="background-color: #f59e0b;" title="ประเมิน">
                                             <i class="fas fa-edit"></i>
@@ -343,6 +354,106 @@ confirmDel = (refid) => {
                 text: 'โปรดตรวจสอบข้อมูลอีกครั้งเพื่อความถูกต้อง :)',
                 icon: 'error',
                 confirmButtonColor: '#4f46e5'
+            });
+        }
+    });
+}
+confirmApproved = (refid) => {
+    // หาวันที่ปัจจุบันตามโซนเวลาเครื่อง (YYYY-MM-DD)
+    const now = new Date();
+    const offset = now.getTimezoneOffset();
+    const localDate = new Date(now.getTime() - (offset * 60 * 1000));
+    const today = localDate.toISOString().split('T')[0];
+
+    Swal.fire({
+        title: 'ยืนยันการอนุมัติ',
+        html: `
+            <div class="text-left mt-3">
+                <label for="swal-approved-date" class="form-label font-weight-bold mb-1">
+                    วันที่อนุมัติ <span class="text-danger">*</span>
+                </label>
+                <input type="date" id="swal-approved-date" class="form-control" value="${today}" required>
+                <small class="text-muted d-block mt-1">
+                    รหัสรายการ: <strong>${refid}</strong>
+                </small>
+            </div>
+        `,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'ยืนยันอนุมัติ',
+        cancelButtonText: 'ยกเลิก',
+        customClass: {
+            confirmButton: 'btn btn-success px-4 py-2 mr-2',
+            cancelButton: 'btn btn-danger px-4 py-2'
+        },
+        buttonsStyling: false,
+        preConfirm: () => {
+            const approvedDate = document.getElementById('swal-approved-date').value;
+            if (!approvedDate) {
+                Swal.showValidationMessage('กรุณาเลือกวันที่อนุมัติ');
+                return false;
+            }
+            return approvedDate;
+        }
+    }).then(function(result) {
+        if (result.isConfirmed) {
+            const approvedDate = result.value;
+
+            Swal.fire({
+                title: 'กำลังบันทึกข้อมูล...',
+                text: 'กรุณารอสักครู่',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: `{{ url('/approveItserviceRequests') }}`,
+                type: "POST",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    "refid": refid,
+                    "approved_date": approvedDate
+                },
+                dataType: "json",
+                success: function(data) {
+                    if (data.status === true) {
+                        Swal.fire({
+                            title: 'สำเร็จ',
+                            text: data.message || 'บันทึกการอนุมัติเรียบร้อยแล้ว',
+                            icon: 'success',
+                            confirmButtonColor: '#4f46e5'
+                        }).then(function() {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'ไม่สำเร็จ',
+                            text: data.message || 'ไม่สามารถบันทึกการอนุมัติได้',
+                            icon: 'error',
+                            confirmButtonColor: '#4f46e5'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    let errorMsg = 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    } else if (xhr.status === 419) {
+                        errorMsg = 'Session หมดอายุ กรุณารีเฟรชหน้าเว็บใหม่';
+                    } else if (xhr.status === 422) {
+                        errorMsg = 'ข้อมูลที่ส่งไม่ถูกต้อง กรุณาตรวจสอบวันที่อีกครั้ง';
+                    }
+
+                    Swal.fire({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: errorMsg,
+                        icon: 'error',
+                        confirmButtonColor: '#4f46e5'
+                    });
+                }
             });
         }
     });
