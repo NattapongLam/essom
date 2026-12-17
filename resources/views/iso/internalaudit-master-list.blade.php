@@ -189,7 +189,7 @@
                                         <td>{{ $item->document_agency }}</td>
                                         <td>
                                             <a href="javascript:void(0)" class="btn btn-sm btn-info action-btn text-white" style="background-color: #0ea5e9;"
-                                                onclick="openAuditModal('{{ $item->internalaudit_master_hds_id }}', '{{ $item->auditor_name ?? '' }}', '{{ $item->audit_start_date ?? '' }}', '{{ $item->audit_end_date ?? '' }}')"
+                                                onclick="openAuditModal('{{ $item->internalaudit_master_hds_id }}', '{{ $item->auditor_name ?? '' }}', '{{ $item->audit_start_date ?? '' }}', '{{ $item->audit_end_date ?? '' }}', '{{ $item->approver_name ?? '' }}')"
                                                 title="รายการตรวจ">
                                                 <i class="fas fa-clipboard-check"></i>
                                             </a>
@@ -224,13 +224,13 @@
 <script>
 const employees = @json($emp ?? []);
 
-function buildAuditorOptions(selectedValue = '') {
-    let html = '<option value="">-- เลือกผู้ตรวจ --</option>';
+function buildAuditorOptions(selectedValue = '', placeholder = '-- เลือกผู้ตรวจ --') {
+    let html = `<option value="">${placeholder}</option>`;
     employees.forEach(emp => {
         // ปรับชื่อคอลัมน์ให้ตรงกับตาราง ms_employee เช่น ms_employee_name, ms_employee_code หรือ id
-        const empValue = String(emp.ms_employee_fullname ?? emp.ms_employee_fullname ?? emp.ms_employee_id ?? '');
+        const empValue = String(emp.ms_employee_fullname ?? emp.ms_employee_id ?? '');
         const empCode  = emp.ms_employee_code ? `${emp.ms_employee_code} - ` : '';
-        const empName  = emp.ms_employee_fullname ?? emp.ms_employee_fullname ?? '';
+        const empName  = emp.ms_employee_fullname ?? '';
         const empText  = `${empCode}${empName}`;
         const isSelected = (String(selectedValue) === empValue || String(selectedValue) === empName) ? 'selected' : '';
 
@@ -258,7 +258,7 @@ $(document).ready(function() {
     });
 });
 
-function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '') {
+function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '', selectedApprover = '') {
     const now = new Date();
     const offset = now.getTimezoneOffset();
     const today = new Date(now.getTime() - (offset * 60 * 1000)).toISOString().split('T')[0];
@@ -275,6 +275,7 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
     const opt2 = buildAuditorOptions(existingAuditors[1] || '');
     const opt3 = buildAuditorOptions(existingAuditors[2] || '');
     const opt4 = buildAuditorOptions(existingAuditors[3] || '');
+    const optApprover = buildAuditorOptions(selectedApprover || '', '-- เลือกผู้อนุมัติ --');
 
     Swal.fire({
         title: 'กำหนดรายการตรวจ',
@@ -319,6 +320,17 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
                 </div>
 
                 <div class="row">
+                    <div class="col-md-12 form-group mb-3">
+                        <label for="swal-approver" class="font-weight-bold mb-1">
+                            ผู้อนุมัติ <span class="text-danger">*</span>
+                        </label>
+                        <select id="swal-approver" class="form-control approver-select2">
+                            ${optApprover}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label for="swal-audit-start" class="font-weight-bold mb-1">
                             วันที่ตรวจ <span class="text-danger">*</span>
@@ -347,12 +359,18 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
                 allowClear: true,
                 dropdownParent: $('.swal2-container')
             });
+            $('.approver-select2').select2({
+                placeholder: '-- เลือกผู้อนุมัติ --',
+                allowClear: true,
+                dropdownParent: $('.swal2-container')
+            });
         },
         preConfirm: () => {
             const a1 = $('#swal-auditor-1').val() || '';
             const a2 = $('#swal-auditor-2').val() || '';
             const a3 = $('#swal-auditor-3').val() || '';
             const a4 = $('#swal-auditor-4').val() || '';
+            const approver = $('#swal-approver').val() || '';
 
             const auditStart = document.getElementById('swal-audit-start').value;
             const auditEnd = document.getElementById('swal-audit-end').value;
@@ -366,6 +384,11 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
             const uniqueList = [...new Set(selectedList)];
             if (uniqueList.length !== selectedList.length) {
                 Swal.showValidationMessage('ไม่สามารถเลือกผู้ตรวจซ้ำกันในช่องที่ 1–4 ได้');
+                return false;
+            }
+
+            if (!approver) {
+                Swal.showValidationMessage('กรุณาเลือกผู้อนุมัติ');
                 return false;
             }
 
@@ -389,6 +412,7 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
                 auditor_4: a4,
                 auditors: selectedList,
                 auditor_name: selectedList.join(', '),
+                approver_name: approver,
                 audit_start_date: auditStart,
                 audit_end_date: auditEnd
             };
@@ -414,6 +438,7 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
                     "auditor_4": result.value.auditor_4,
                     "auditors": result.value.auditors,
                     "auditor_name": result.value.auditor_name,
+                    "approver_name": result.value.approver_name,
                     "audit_start_date": result.value.audit_start_date,
                     "audit_end_date": result.value.audit_end_date
                 },
