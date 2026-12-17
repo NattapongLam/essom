@@ -119,6 +119,52 @@
         border-color: var(--indigo-primary);
         box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
     }
+
+    /* Mobile Card View Styling */
+    .mobile-audit-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background-color: #ffffff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        margin-bottom: 1rem;
+        overflow: hidden;
+    }
+
+    .mobile-audit-card-header {
+        background-color: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0.65rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-audit-badge {
+        background-color: var(--indigo-light);
+        color: var(--indigo-primary);
+        font-weight: 700;
+        font-size: 0.8rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+    }
+
+    .mobile-audit-card-body {
+        padding: 1rem;
+    }
+
+    .mobile-field-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+
+    @media (max-width: 767.98px) {
+        .card-body {
+            padding: 1rem !important;
+        }
+    }
 </style>
 
 <div class="container-fluid py-4">
@@ -182,15 +228,21 @@
                         </div>
 
                         <!-- Table Section Header -->
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <h6 class="m-0 font-weight-bold text-dark">รายการตรวจสอบ (Checklist Items)</h6>
-                            <button type="button" class="btn btn-indigo-add btn-sm" id="addRowBtn">
-                                <i class="fas fa-plus"></i> เพิ่มแถว
-                            </button>
+                            <div class="d-flex align-items-center gap-2">
+                                <button type="button" class="btn btn-indigo-add btn-sm" id="toggleMobileViewBtn">
+                                    <i class="fas fa-mobile-alt"></i> <span id="toggleViewLabel">Mobile View</span>
+                                </button>
+                                &nbsp;
+                                <button type="button" class="btn btn-indigo-add btn-sm" id="addRowBtn">
+                                    <i class="fas fa-plus"></i> เพิ่มแถว
+                                </button>
+                            </div>
                         </div>
 
-                        <!-- Dynamic Audit Table -->
-                        <div class="table-responsive mb-4">
+                        <!-- Dynamic Audit Table (Form Source of Truth) -->
+                        <div class="table-responsive mb-4" id="tableViewWrapper">
                             <table class="table table-bordered modern-table align-middle" id="auditTable">
                                 <thead>
                                     <tr>
@@ -207,29 +259,29 @@
                                 <tbody>
                                     @if(isset($dt) && count($dt) > 0)
                                         @foreach($dt as $index => $detail)
-                                        <tr>
+                                        <tr data-row-index="{{ $index }}">
                                             <td class="row-no text-center font-weight-bold">
                                                 {{ $index + 1 }}
                                                 <input class="form-control form-control-sm table-input" name="audit[{{ $index }}][internalaudit_report_dts_id]" type="hidden" value="{{ $detail->internalaudit_report_dts_id}}">  
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ">{{ $detail->checklist ?? '' }}</textarea>
+                                                <textarea class="form-control form-control-sm table-input field-checklist" name="audit[{{ $index }}][checklist]" rows="5" placeholder="ระบุรายการที่ตรวจสอบ">{{ $detail->checklist ?? '' }}</textarea>
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ">{{ $detail->finding ?? '' }}</textarea>
+                                                <textarea class="form-control form-control-sm table-input field-finding" name="audit[{{ $index }}][finding]" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ">{{ $detail->finding ?? '' }}</textarea>
                                             </td>
                                             <td>
-                                                <input class="form-control form-control-sm table-input" name="audit[{{ $index }}][conclusion]" value="{{ $detail->conclusion ?? '' }}">               
+                                                <input class="form-control form-control-sm table-input field-conclusion" name="audit[{{ $index }}][conclusion]" value="{{ $detail->conclusion ?? '' }}">               
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][comment]" rows="2" placeholder="ข้อคิดเห็น">{{ $detail->comment ?? '' }}</textarea>
+                                                <textarea class="form-control form-control-sm table-input field-comment" name="audit[{{ $index }}][comment]" rows="5" placeholder="ข้อคิดเห็น">{{ $detail->comment ?? '' }}</textarea>
                                             </td>
                                             <td class="text-center">
-                                                <input class="form-control form-control-sm table-input" name="audit[{{ $index }}][acknowledgement]" value="{{ $detail->acknowledgement ?? '' }}">
+                                                <input class="form-control form-control-sm table-input field-acknowledgement" name="audit[{{ $index }}][acknowledgement]" value="{{ $detail->acknowledgement ?? '' }}">
                                             </td>
                                             <td>
-                                                <select class="form-control form-control-sm table-input" name="audit[{{ $index }}][action]">
-                                                    <option value="{{ $detail->action }}">{{ $detail->action }}</option>
+                                                <select class="form-control form-control-sm table-input field-action" name="audit[{{ $index }}][action]">
+                                                    <option value="{{ $detail->action }}">{{ $detail->action ?: 'กรุณาเลือก' }}</option>
                                                     <option value="NC">NC</option>
                                                     <option value="OFI">OFI</option>
                                                     <option value="OBS">OBS</option>
@@ -244,25 +296,25 @@
                                         @endforeach
                                     @else
                                         <!-- Fallback Row 1 ถ้ายังไม่มีข้อมูลย่อย -->
-                                        <tr>
+                                        <tr data-row-index="0">
                                             <td class="row-no text-center font-weight-bold">1</td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[0][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
+                                                <textarea class="form-control form-control-sm table-input field-checklist" name="audit[0][checklist]" rows="5" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[0][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
+                                                <textarea class="form-control form-control-sm table-input field-finding" name="audit[0][finding]" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
                                             </td>
                                             <td>
-                                                <input class="form-control form-control-sm table-input" name="audit[0][conclusion]">               
+                                                <input class="form-control form-control-sm table-input field-conclusion" name="audit[0][conclusion]">               
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[0][comment]" rows="2" placeholder="ข้อคิดเห็น"></textarea>
+                                                <textarea class="form-control form-control-sm table-input field-comment" name="audit[0][comment]" rows="5" placeholder="ข้อคิดเห็น"></textarea>
                                             </td>
                                             <td class="text-center">
-                                                <input class="form-control form-control-sm table-input" name="audit[0][acknowledgement]">
+                                                <input class="form-control form-control-sm table-input field-acknowledgement" name="audit[0][acknowledgement]">
                                             </td>
                                             <td>
-                                                <select class="form-control form-control-sm table-input" name="audit[0][action]">
+                                                <select class="form-control form-control-sm table-input field-action" name="audit[0][action]">
                                                     <option value="-">กรุณาเลือก</option>
                                                     <option value="NC">NC</option>
                                                     <option value="OFI">OFI</option>
@@ -278,7 +330,10 @@
                                     @endif
                                 </tbody>
                             </table>
-                        </div>      
+                        </div>
+
+                        <!-- Mobile Card View Container -->
+                        <div class="mb-4 d-none" id="mobileAuditCards"></div>
 
                         <!-- Signatures Section -->
                         <div class="row g-3 mb-4">
@@ -341,41 +396,187 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // กำหนด rowIndex เริ่มต้นตามจำนวนแถวที่มีอยู่จริงในตาราง เพื่อไม่ให้ Index ชนกับข้อมูลเดิม
-        let rowIndex = document.querySelectorAll('#auditTable tbody tr').length;
+        const tableBody = document.querySelector('#auditTable tbody');
+        const tableWrapper = document.getElementById('tableViewWrapper');
+        const mobileCardsContainer = document.getElementById('mobileAuditCards');
+        const toggleMobileBtn = document.getElementById('toggleMobileViewBtn');
+        const toggleViewLabel = document.getElementById('toggleViewLabel');
 
-        // ฟังก์ชั่นอัปเดตลำดับเลขข้อ
+        // กำหนด rowIndex เริ่มต้นตามจำนวนแถวที่มีอยู่จริงในตาราง เพื่อไม่ให้ Index ชนกับข้อมูลเดิม
+        let rowIndex = tableBody.querySelectorAll('tr').length;
+        let isMobileCardMode = window.innerWidth < 768;
+
+        // ฟังก์ชันอัปเดตสถานะการแสดงผล (Table vs Mobile Card)
+        function applyViewMode() {
+            if (isMobileCardMode) {
+                tableWrapper.classList.add('d-none');
+                mobileCardsContainer.classList.remove('d-none');
+                toggleViewLabel.innerText = 'Table View';
+                renderMobileCards();
+            } else {
+                tableWrapper.classList.remove('d-none');
+                mobileCardsContainer.classList.add('d-none');
+                toggleViewLabel.innerText = 'Mobile View';
+            }
+        }
+
+        // ฟังก์ชันอัปเดตลำดับเลขข้อในตาราง
         function updateRowNumbers() {
-            const rows = document.querySelectorAll('#auditTable tbody tr');
+            const rows = tableBody.querySelectorAll('tr');
             rows.forEach((row, index) => {
-                row.querySelector('.row-no').innerText = index + 1;
+                const noCell = row.querySelector('.row-no');
+                const hiddenIdInput = noCell.querySelector('input[type="hidden"]');
+                noCell.childNodes[0].nodeValue = (index + 1) + ' ';
+                if (hiddenIdInput && !noCell.contains(hiddenIdInput)) {
+                    noCell.appendChild(hiddenIdInput);
+                }
+            });
+            if (isMobileCardMode) {
+                renderMobileCards();
+            }
+        }
+
+        // สร้างตัวเลือก Action ให้ตรงกับแถวในตาราง
+        function buildActionOptionsHtml(selectedValue) {
+            const presets = [
+                { value: '-', label: 'กรุณาเลือก' },
+                { value: 'NC', label: 'NC' },
+                { value: 'OFI', label: 'OFI' },
+                { value: 'OBS', label: 'OBS' }
+            ];
+            const options = [...presets];
+            if (selectedValue && !presets.some(item => item.value === selectedValue)) {
+                options.unshift({ value: selectedValue, label: selectedValue });
+            }
+            return options.map(opt => {
+                const isSelected = opt.value === selectedValue ? 'selected' : '';
+                return `<option value="${opt.value}" ${isSelected}>${opt.label}</option>`;
+            }).join('');
+        }
+
+        // เรนเดอร์การ์ดสำหรับมุมมองมือถือจากข้อมูลในตารางปัจจุบัน
+        function renderMobileCards() {
+            const rows = tableBody.querySelectorAll('tr');
+            mobileCardsContainer.innerHTML = '';
+
+            rows.forEach((row, idx) => {
+                const checklistVal = row.querySelector('.field-checklist')?.value ?? '';
+                const findingVal = row.querySelector('.field-finding')?.value ?? '';
+                const conclusionVal = row.querySelector('.field-conclusion')?.value ?? '';
+                const commentVal = row.querySelector('.field-comment')?.value ?? '';
+                const ackVal = row.querySelector('.field-acknowledgement')?.value ?? '';
+                const actionVal = row.querySelector('.field-action')?.value ?? '-';
+
+                const card = document.createElement('div');
+                card.className = 'mobile-audit-card';
+                card.dataset.targetRowIndex = idx;
+
+                card.innerHTML = `
+                    <div class="mobile-audit-card-header">
+                        <span class="mobile-audit-badge">Item #${idx + 1}</span>
+                        <button type="button" class="btn btn-outline-danger btn-sm action-btn mobile-delete-row" title="ลบแถว">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <div class="mobile-audit-card-body">
+                        <div class="mb-2">
+                            <label class="mobile-field-label">Check List</label>
+                            <textarea class="form-control form-control-sm table-input mobile-sync" data-field="checklist" rows="5" placeholder="ระบุรายการที่ตรวจสอบ">${checklistVal}</textarea>
+                        </div>
+                        <div class="mb-2">
+                            <label class="mobile-field-label">Finding</label>
+                            <textarea class="form-control form-control-sm table-input mobile-sync" data-field="finding" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ">${findingVal}</textarea>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-12">
+                                <label class="mobile-field-label">Conclusion</label>
+                                <input type="text" class="form-control form-control-sm table-input mobile-sync" data-field="conclusion" value="${conclusionVal.replace(/"/g, '&quot;')}">
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="mobile-field-label">Comment by MD or DMD</label>
+                            <textarea class="form-control form-control-sm table-input mobile-sync" data-field="comment" rows="5" placeholder="ข้อคิดเห็น">${commentVal}</textarea>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="mobile-field-label">Acknowledgement</label>
+                                <input type="text" class="form-control form-control-sm table-input mobile-sync" data-field="acknowledgement" value="${ackVal.replace(/"/g, '&quot;')}">
+                            </div>
+                            <div class="col-6">
+                                <label class="mobile-field-label">Action</label>
+                                <select class="form-control form-control-sm table-input mobile-sync" data-field="action">
+                                    ${buildActionOptionsHtml(actionVal)}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                mobileCardsContainer.appendChild(card);
             });
         }
 
+        // ซิงค์ค่าจากการ์ดมือถือกลับไปยังแถวในตารางหลัก
+        mobileCardsContainer.addEventListener('input', function (e) {
+            const control = e.target.closest('.mobile-sync');
+            if (!control) return;
+            const card = control.closest('.mobile-audit-card');
+            const rowIdx = Number(card.dataset.targetRowIndex);
+            const targetRow = tableBody.querySelectorAll('tr')[rowIdx];
+            if (!targetRow) return;
+
+            const field = control.dataset.field;
+            const tableInput = targetRow.querySelector(`.field-${field}`);
+            if (tableInput) {
+                tableInput.value = control.value;
+            }
+        });
+
+        mobileCardsContainer.addEventListener('change', function (e) {
+            const control = e.target.closest('.mobile-sync');
+            if (!control) return;
+            const card = control.closest('.mobile-audit-card');
+            const rowIdx = Number(card.dataset.targetRowIndex);
+            const targetRow = tableBody.querySelectorAll('tr')[rowIdx];
+            if (!targetRow) return;
+
+            const field = control.dataset.field;
+            const tableInput = targetRow.querySelector(`.field-${field}`);
+            if (tableInput) {
+                tableInput.value = control.value;
+            }
+        });
+
+        // ปุ่มสลับโหมด Mobile View / Table View
+        toggleMobileBtn.addEventListener('click', function () {
+            isMobileCardMode = !isMobileCardMode;
+            applyViewMode();
+        });
+
         // เพิ่มแถวใหม่
         document.getElementById('addRowBtn').addEventListener('click', function () {
-            const tableBody = document.querySelector('#auditTable tbody');
             const newRow = document.createElement('tr');
+            newRow.dataset.rowIndex = rowIndex;
 
             newRow.innerHTML = `
-                <td class="row-no text-center font-weight-bold"></td>
+                <td class="row-no text-center font-weight-bold">${tableBody.querySelectorAll('tr').length + 1}</td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
+                    <textarea class="form-control form-control-sm table-input field-checklist" name="audit[${rowIndex}][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
                 </td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
+                    <textarea class="form-control form-control-sm table-input field-finding" name="audit[${rowIndex}][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
                 </td>
                 <td>
-                    <input class="form-control form-control-sm table-input" name="audit[${rowIndex}][conclusion]">               
+                    <input class="form-control form-control-sm table-input field-conclusion" name="audit[${rowIndex}][conclusion]">               
                 </td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][comment]" rows="2" placeholder="ข้อคิดเห็น"></textarea>
+                    <textarea class="form-control form-control-sm table-input field-comment" name="audit[${rowIndex}][comment]" rows="2" placeholder="ข้อคิดเห็น"></textarea>
                 </td>
                 <td class="text-center">
-                    <input class="form-control form-control-sm table-input" name="audit[${rowIndex}][acknowledgement]">
+                    <input class="form-control form-control-sm table-input field-acknowledgement" name="audit[${rowIndex}][acknowledgement]">
                 </td>
                 <td>
-                    <select class="form-control form-control-sm table-input" name="audit[${rowIndex}][action]">
+                    <select class="form-control form-control-sm table-input field-action" name="audit[${rowIndex}][action]">
                         <option value="-">กรุณาเลือก</option>
                         <option value="NC">NC</option>
                         <option value="OFI">OFI</option>
@@ -394,24 +595,45 @@
             updateRowNumbers();
         });
 
-        // ลบแถว
-        document.querySelector('#auditTable').addEventListener('click', function (e) {
+        // ฟังก์ชันลบแถวกลาง
+        function handleDeleteRow(rowElement) {
+            const rows = tableBody.querySelectorAll('tr');
+            if (rows.length > 1) {
+                rowElement.remove();
+                updateRowNumbers();
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'ไม่สามารถลบได้',
+                    text: 'ต้องมีรายการตรวจสอบอย่างน้อย 1 รายการ',
+                    confirmButtonColor: '#4f46e5'
+                });
+            }
+        }
+
+        // ลบแถวจากตาราง
+        tableBody.addEventListener('click', function (e) {
             const deleteBtn = e.target.closest('.delete-row');
             if (deleteBtn) {
-                const rows = document.querySelectorAll('#auditTable tbody tr');
-                if (rows.length > 1) {
-                    deleteBtn.closest('tr').remove();
-                    updateRowNumbers();
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'ไม่สามารถลบได้',
-                        text: 'ต้องมีรายการตรวจสอบอย่างน้อย 1 รายการ',
-                        confirmButtonColor: '#4f46e5'
-                    });
+                handleDeleteRow(deleteBtn.closest('tr'));
+            }
+        });
+
+        // ลบแถวจากการ์ดบนมือถือ
+        mobileCardsContainer.addEventListener('click', function (e) {
+            const deleteBtn = e.target.closest('.mobile-delete-row');
+            if (deleteBtn) {
+                const card = deleteBtn.closest('.mobile-audit-card');
+                const rowIdx = Number(card.dataset.targetRowIndex);
+                const targetRow = tableBody.querySelectorAll('tr')[rowIdx];
+                if (targetRow) {
+                    handleDeleteRow(targetRow);
                 }
             }
         });
+
+        // แสดงผลตามขนาดหน้าจอเริ่มต้น
+        applyViewMode();
     });
 </script>
 @endpush

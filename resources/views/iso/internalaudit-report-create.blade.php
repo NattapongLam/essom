@@ -183,16 +183,16 @@
                                     <tr>
                                         <td class="row-no text-center font-weight-bold">1</td>
                                         <td>
-                                            <textarea class="form-control form-control-sm table-input" name="audit[0][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
+                                            <textarea class="form-control form-control-sm table-input" name="audit[0][checklist]" rows="5" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
                                         </td>
                                         <td>
-                                            <textarea class="form-control form-control-sm table-input" name="audit[0][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
+                                            <textarea class="form-control form-control-sm table-input" name="audit[0][finding]" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
                                         </td>
                                         <td>
                                             <input class="form-control form-control-sm table-input" name="audit[0][conclusion]">
                                         </td>
                                         <td>
-                                            <textarea class="form-control form-control-sm table-input" name="audit[0][comment]" rows="2" placeholder="ข้อคิดเห็น"></textarea>
+                                            <textarea class="form-control form-control-sm table-input" name="audit[0][comment]" rows="5" placeholder="ข้อคิดเห็น"></textarea>
                                         </td>
                                         <td class="text-center">
                                             <input class="form-control form-control-sm table-input" name="audit[0][acknowledgement]">
@@ -299,16 +299,16 @@
             newRow.innerHTML = `
                 <td class="row-no text-center font-weight-bold"></td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ">${checklistText}</textarea>
+                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][checklist]" rows="5" placeholder="ระบุรายการที่ตรวจสอบ">${checklistText}</textarea>
                 </td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
+                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][finding]" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
                 </td>
                 <td>
                     <input class="form-control form-control-sm table-input" name="audit[${rowIndex}][conclusion]">                    
                 </td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][comment]" rows="2" placeholder="ข้อคิดเห็น"></textarea>
+                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][comment]" rows="5" placeholder="ข้อคิดเห็น"></textarea>
                 </td>
                 <td class="text-center">
                     <input class="form-control form-control-sm table-input" name="audit[${rowIndex}][acknowledgement]">
