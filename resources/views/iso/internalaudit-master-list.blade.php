@@ -303,7 +303,7 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
                 <div class="row">
                     <div class="col-md-12 form-group mb-3">
                         <label for="swal-auditor-3" class="font-weight-bold mb-1">
-                            ผู้ตรวจคนที่ 3
+                            ผู้ถูกตรวจคนที่ 1
                         </label>
                         <select id="swal-auditor-3" class="form-control auditor-select2">
                             ${opt3}
@@ -311,7 +311,7 @@ function openAuditModal(refid, selectedAuditor = '', startDate = '', endDate = '
                     </div>
                     <div class="col-md-12 form-group mb-3">
                         <label for="swal-auditor-4" class="font-weight-bold mb-1">
-                            ผู้ตรวจคนที่ 4
+                            ผู้ถูกตรวจคนที่ 2
                         </label>
                         <select id="swal-auditor-4" class="form-control auditor-select2">
                             ${opt4}
