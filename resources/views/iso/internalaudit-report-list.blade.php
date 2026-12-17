@@ -143,7 +143,6 @@
                                     <i class="fas fa-cog"></i> ตั้งค่ารายการตรวจสอบ
                                 </a> 
                             @endif
-                            
                         </div>
                     </div>
                 </div>
@@ -232,6 +231,61 @@ $(document).ready(function() {
         pagingType: "full_numbers",
         bSort: true    
     });
+
+    // Pop-up แจ้งเตือนกำหนดการตรวจสอบภายใน
+    @if(isset($alerts) && count($alerts) > 0)
+        let alertRows = '';
+        @foreach($alerts as $item)
+            @php
+                $auditors = collect([
+                    $item->auditor_1,
+                    $item->auditor_2,
+                ])->filter()->implode(', ');
+                $auditors1 = collect([
+                    $item->auditor_3,
+                    $item->auditor_4
+                ])->filter()->implode(', ');
+            @endphp
+            alertRows += `
+                <tr>
+                    <td class="text-nowrap">{{ $item->document_no }}</td>
+                    <td class="text-left">{{ $item->document_name }}</td>
+                    <td class="text-nowrap">{{ $item->audit_start ? \Carbon\Carbon::parse($item->audit_start)->format('d/m/Y') : '-' }}</td>
+                    <td class="text-nowrap">{{ $item->audit_end ? \Carbon\Carbon::parse($item->audit_end)->format('d/m/Y') : '-' }}</td>
+                    <td class="text-left">{{ $auditors ?: '-' }}</td>
+                    <td class="text-left">{{ $auditors1 ?: '-' }}</td>
+                </tr>
+            `;
+        @endforeach
+
+        Swal.fire({
+            title: 'แจ้งเตือนกำหนดการตรวจสอบภายใน',
+            icon: 'warning',
+            width: '850px',
+            html: `
+                <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                    <table class="table table-bordered table-sm mb-0" style="font-size: 0.85rem;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>เลขที่เอกสาร</th>
+                                <th>ชื่อเอกสาร</th>
+                                <th>วันที่เริ่ม</th>
+                                <th>วันที่สิ้นสุด</th>
+                                <th>ผู้ตรวจประเมิน</th>
+                                <th>ผู้รับการตรวจ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${alertRows}
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            confirmButtonText: 'รับทราบ',
+            confirmButtonColor: '#4f46e5',
+            allowOutsideClick: false
+        });
+    @endif
 });
 
 function confirmDel(refid) {      

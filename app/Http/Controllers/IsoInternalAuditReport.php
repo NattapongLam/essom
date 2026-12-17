@@ -19,8 +19,26 @@ class IsoInternalAuditReport extends Controller
      */
     public function index()
     {
-        $hd = InternalauditReportHd::where('internalaudit_report_hds_flag',true)->get();
-        return view('iso.internalaudit-report-list', compact('hd'));
+        $hd = InternalauditReportHd::where('internalaudit_report_hds_flag', true)->get();
+
+        // ดึงข้อมูลรายการที่ต้องแจ้งเตือน
+        $alerts = DB::table('internalaudit_schedule as aa')
+            ->leftJoin('internalaudit_master_hds as bb', 'aa.internalaudit_master_hds_id', '=', 'bb.internalaudit_master_hds_id')
+            ->select(
+                'bb.document_no',
+                'bb.document_name',
+                'aa.audit_start',
+                'aa.audit_end',
+                'aa.auditor_1',
+                'aa.auditor_2',
+                'aa.auditor_3',
+                'aa.auditor_4'
+            )
+            ->where('aa.status', 'N')
+            ->where('bb.document_status', 'พร้อมใช้งาน')
+            ->get();
+
+        return view('iso.internalaudit-report-list', compact('hd', 'alerts'));
     }
 
     /**
@@ -51,6 +69,7 @@ class IsoInternalAuditReport extends Controller
         //     'effective_date' => ['required'],
         // ]);
         $hd = InternalauditMasterHd::find($request->internalaudit_master_hds_id);
+        $schedule = DB::table('internalaudit_schedule')->where('status','N')>where('internalaudit_master_hds_id',$request->internalaudit_master_hds_id)->first();
         $data = [
             'internalaudit_report_hds_flag' => true,
             'document_no' => $hd->document_no,
@@ -65,14 +84,20 @@ class IsoInternalAuditReport extends Controller
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
             'document_type' => $hd->document_type,
-            'document_agency' => $hd->document_agency
+            'document_agency' => $hd->document_agency,
+            'approver_name' => $schedule->approver_name
         ];
         try {
             DB::beginTransaction();
 
             // 1. บันทึก Header
             $insertHD = InternalauditReportHd::create($data);
-
+            $upstatus = DB::table('internalaudit_schedule')
+            ->where('status','N')
+            ->where('internalaudit_master_hds_id',$request->internalaudit_master_hds_id)
+            ->update([
+                'status' => 'I'
+            ]);
             // 2. บันทึก Detail
             $items = $request->input('audit', []);
             foreach ($items as $item) {
