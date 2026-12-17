@@ -210,16 +210,16 @@
                                         <tr>
                                             <td class="row-no text-center font-weight-bold">{{ $index + 1 }}</td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ">{{ $detail->checklist ?? '' }}</textarea>
+                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][checklist]" rows="5" placeholder="ระบุรายการที่ตรวจสอบ">{{ $detail->checklist ?? '' }}</textarea>
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ">{{ $detail->finding ?? '' }}</textarea>
+                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][finding]" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ">{{ $detail->finding ?? '' }}</textarea>
                                             </td>
                                             <td>
                                                 <input class="form-control form-control-sm table-input" name="audit[{{ $index }}][conclusion]" value="{{ $detail->conclusion ?? '' }}">               
                                             </td>
                                             <td>
-                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][comment]" rows="2" placeholder="ข้อคิดเห็น">{{ $detail->comment ?? '' }}</textarea>
+                                                <textarea class="form-control form-control-sm table-input" name="audit[{{ $index }}][comment]" rows="5" placeholder="ข้อคิดเห็น">{{ $detail->comment ?? '' }}</textarea>
                                             </td>
                                             <td class="text-center">
                                                 <input class="form-control form-control-sm table-input" name="audit[{{ $index }}][acknowledgement]" value="{{ $detail->acknowledgement ?? '' }}">
@@ -357,16 +357,16 @@
             newRow.innerHTML = `
                 <td class="row-no text-center font-weight-bold"></td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][checklist]" rows="2" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
+                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][checklist]" rows="5" placeholder="ระบุรายการที่ตรวจสอบ"></textarea>
                 </td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][finding]" rows="2" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
+                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][finding]" rows="5" placeholder="ระบุสิ่งที่พบจากการตรวจ"></textarea>
                 </td>
                 <td>
                     <input class="form-control form-control-sm table-input" name="audit[${rowIndex}][conclusion]">               
                 </td>
                 <td>
-                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][comment]" rows="2" placeholder="ข้อคิดเห็น"></textarea>
+                    <textarea class="form-control form-control-sm table-input" name="audit[${rowIndex}][comment]" rows="5" placeholder="ข้อคิดเห็น"></textarea>
                 </td>
                 <td class="text-center">
                     <input class="form-control form-control-sm table-input" name="audit[${rowIndex}][acknowledgement]">
