@@ -292,4 +292,52 @@ class IsoInternalAuditReport extends Controller
             'message' => 'ยกเลิกเอกสารเรียบร้อยแล้ว'
         ]);    
     }
+    public function lists(Request $request)
+    {
+        // 1. ดึงปีทั้งหมดที่มีใน View สำหรับทำ Dropdown
+        $years = DB::table('vw_internalaudit_summarize')
+            ->select('audit_year')
+            ->whereNotNull('audit_year')
+            ->distinct()
+            ->orderByDesc('audit_year')
+            ->pluck('audit_year');
+
+        // 2. รับค่าจากฟอร์มค้นหา (ค่าเริ่มต้น = ปีล่าสุด และครั้งที่ = ทั้งหมด)
+        $selectedYear = $request->input('audit_year', $years->first() ?? date('Y'));
+        $selectedRound = $request->input('audit_round', '');
+
+        // 3. Query ข้อมูลตามเงื่อนไขที่เลือก
+        $query = DB::table('vw_internalaudit_summarize');
+
+        if (!empty($selectedYear)) {
+            $query->where('audit_year', $selectedYear);
+        }
+
+        if (!empty($selectedRound)) {
+            $query->where('audit_round', $selectedRound);
+        }
+
+        $allData = $query
+            ->orderByDesc('audit_year')
+            ->orderBy('audit_round')
+            ->orderBy('auditor_date')
+            ->get();
+
+        // 4. แยกข้อมูลใส่ทั้ง 8 ตัวแปรตามหน่วยงาน
+        $hd1 = $allData->where('document_agency', 'การศึกษาต่างประเทศ');
+        $hd2 = $allData->where('document_agency', 'การศึกษาในประเทศ');
+        $hd3 = $allData->where('document_agency', 'สโตร์');
+        $hd4 = $allData->where('document_agency', 'บริหารสำนักงาน');
+        $hd5 = $allData->where('document_agency', 'อุตสาหกรรม');
+        $hd6 = $allData->where('document_agency', 'บริหารโรงงาน');
+        $hd7 = $allData->where('document_agency', 'บริหารการผลิต');
+        $hd8 = $allData->where('document_agency', 'กระบวนการผลิต');
+
+        return view('iso.internalaudit-report-summarize', compact(
+            'years',
+            'selectedYear',
+            'selectedRound',
+            'hd1', 'hd2', 'hd3', 'hd4', 'hd5', 'hd6', 'hd7', 'hd8'
+        ));
+    }
 }

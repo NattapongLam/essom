@@ -647,7 +647,15 @@
                         <div class="row">
                             <div class="col-md-9 form-group">
                                 <label for="approved_by1">อนุมัติโดย</label>
-                                <input class="form-control bg-light" name="approved_by1" readonly>
+                                 <select class="form-control receiver-select" name="approved_by1">
+                                    <option value=""></option>
+                                    @foreach ($emp as $item)
+                                        <option value="{{ $item->ms_employee_fullname }}"
+                                            {{ isset($hd->approved_by1) && $hd->approved_by1 == $item->ms_employee_fullname ? 'selected' : '' }}>
+                                            {{ $item->ms_employee_fullname }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="col-md-3 form-group">
                                 <label for="approved_date1">วันที่อนุมัติ</label>
