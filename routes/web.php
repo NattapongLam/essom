@@ -406,6 +406,7 @@ Route::post('/cancelInternalauditplan' , [App\Http\Controllers\IsoInternalAuditP
 Route::group([
     'middleware' =>  ['auth','permission:iso-internalauditreport']
 ],function(){
+Route::get('/internalaudit-reports/lists', [App\Http\Controllers\IsoInternalAuditReport::class, 'lists'])->name('internalaudit-reports.lists');
 Route::resource('/internalaudit-reports' , App\Http\Controllers\IsoInternalAuditReport::class);
 Route::post('/cancelInternalauditreport' , [App\Http\Controllers\IsoInternalAuditReport::class , 'cancelInternalauditreport']);
 Route::resource('/internalaudit-masters' , App\Http\Controllers\IsoInternalAuditMaster::class);

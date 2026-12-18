@@ -143,6 +143,10 @@
                                     <i class="fas fa-cog"></i> ตั้งค่ารายการตรวจสอบ
                                 </a> 
                             @endif
+                            &nbsp;
+                            <a href="{{ route('internalaudit-reports.lists') }}" class="btn-indigo-add mb-2 mb-md-0">
+                                <i class="fas fa-list-alt"></i> รายงาน
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -153,6 +157,7 @@
                             <thead>  
                                 <tr>      
                                     <th>Status</th>
+                                    <th>Date</th>      
                                     <th>Document No.</th>          
                                     <th>Name</th>  
                                     <th>Rev.</th>   
@@ -176,6 +181,7 @@
                                                 <span class="badge bg-secondary px-2 py-1">ไม่ระบุ</span>
                                             @endif
                                         </td>
+                                        <td>{{ $item->auditor_date }}</td>  
                                         <td>{{ $item->document_no }}</td>  
                                         <td>{{ $item->document_name }}</td>  
                                         <td>{{ $item->revision }}</td>  
