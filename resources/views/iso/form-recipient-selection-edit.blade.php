@@ -640,7 +640,7 @@
                             </div>
                             <div class="col-md-3 form-group">
                                 <label for="reviewed_date">วันที่ทบทวน</label>
-                                <input class="form-control bg-light" type="date" name="reviewed_date" readonly>
+                                <input class="form-control bg-light" type="date" name="reviewed_date" value="{{$hd->reviewed_date}}" readonly>
                             </div>
                         </div> 
 
@@ -659,7 +659,7 @@
                             </div>
                             <div class="col-md-3 form-group">
                                 <label for="approved_date1">วันที่อนุมัติ</label>
-                                <input class="form-control bg-light" type="date" name="approved_date1" readonly>
+                                <input class="form-control bg-light" type="date" name="approved_date1" value="{{$hd->approved_date1}}" readonly>
                             </div>
                         </div>
 
@@ -729,7 +729,7 @@
                             </div>
                             <div class="col-md-3 form-group">
                                 <label for="assessor_date">วันที่ประเมินสินค้า</label>
-                                <input class="form-control" type="date" name="assessor_date" value="{{ old('date', now()->format('Y-m-d')) }}" required>
+                                <input class="form-control" type="date" name="assessor_date" value="{{$hd->assessor_date}}" required>
                             </div>
                         </div>
 
@@ -748,7 +748,7 @@
                             </div>
                             <div class="col-md-3 form-group">
                                 <label for="purchase_date">วันที่ประเมินบริการ</label>
-                                <input class="form-control" type="date" name="purchase_date" value="{{ old('date', now()->format('Y-m-d')) }}" required>
+                                <input class="form-control" type="date" name="purchase_date" value="{{$hd->purchase_date}}" required>
                             </div>
                         </div>
 
@@ -767,7 +767,7 @@
                             </div>
                             <div class="col-md-3 form-group">
                                 <label for="approved_date2">วันที่อนุมัติ</label>
-                                <input class="form-control bg-light" type="date" name="approved_date2" readonly>
+                                <input class="form-control bg-light" type="date" name="approved_date2" value="{{$hd->approved_date2}}" readonly>
                             </div>
                         </div>
 
