@@ -436,9 +436,13 @@
                         </h5>
 
                         <div class="row mb-3">
-                            <div class="col-12 mb-2">
-                                <label for="product_selection_hd_remark">หมายเหตุเพิ่มเติม</label>
+                            <div class="col-6 mb-2">
+                                <label for="product_selection_hd_remark">หมายเหตุเพิ่มเติม (ผู้ประเมินสินค้า)</label>
                                 <textarea class="form-control" name="product_selection_hd_remark" rows="2" placeholder="กรอกข้อความแนบท้ายใบประเมิน..."></textarea>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <label for="product_selection_hd_remark1">หมายเหตุเพิ่มเติม (ผู้ประเมินบริการ)</label>
+                                <textarea class="form-control" name="product_selection_hd_remark1" rows="2" placeholder="กรอกข้อความแนบท้ายใบประเมิน..."></textarea>
                             </div>                    
                         </div>
 

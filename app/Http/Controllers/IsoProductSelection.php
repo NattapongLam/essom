@@ -618,6 +618,8 @@ class IsoProductSelection extends Controller
                 'assessor_date'                   => $request->assessor_date,
                 'purchase_by'                     => $request->purchase_by,
                 'purchase_date'                   => $request->purchase_date,
+                'product_selection_hd_remark'     => $request->product_selection_hd_remark,
+                'product_selection_hd_remark1'     => $request->product_selection_hd_remark1,
             ]);
             $subIds = $request->input('product_selection_sub_id', []);
             $resultFields = [];
