@@ -160,6 +160,21 @@
         white-space: nowrap;
     }
 
+    .sortable-header {
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .sortable-header:hover {
+        color: var(--indigo-primary) !important;
+    }
+
+    .sort-indicator {
+        font-size: 0.75rem;
+        margin-left: 0.25rem;
+        color: var(--indigo-primary);
+    }
+
     .modern-table tbody tr {
         transition: background-color 0.2s ease;
     }
@@ -375,10 +390,21 @@
                     <!-- Tab panes -->
                     <div class="tab-content pt-4" id="auditTabContent">
                         @foreach ($agencies as $agency)
+                            @php
+                                $conclusionOptions = $agency['data']
+                                    ->pluck('conclusion')
+                                    ->filter(fn ($v) => !is_null($v) && trim((string)$v) !== '')
+                                    ->map(fn ($v) => trim((string)$v))
+                                    ->unique()
+                                    ->sort()
+                                    ->values();
+                            @endphp
+
                             <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}"
                                  id="{{ $agency['id'] }}"
                                  role="tabpanel"
-                                 aria-labelledby="{{ $agency['tab_id'] }}">
+                                 aria-labelledby="{{ $agency['tab_id'] }}"
+                                 data-agency="{{ $agency['label'] }}">
 
                                 <!-- หัวกระดาษสำหรับตอนสั่งพิมพ์เท่านั้น -->
                                 <div class="print-only-header">
@@ -391,24 +417,52 @@
                                     </div>
                                 </div>
 
-                                <!-- แถบปุ่มบนหน้าจอ (ซ่อนตอนพิมพ์) -->
-                                <div class="d-flex justify-content-between align-items-center mb-3 tab-toolbar">
+                                <!-- แถบเครื่องมือบนหน้าจอ (ซ่อนตอนพิมพ์) -->
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 tab-toolbar" style="gap: 0.75rem;">
                                     <h6 class="m-0 font-weight-bold" style="color: var(--text-dark);">
-                                        {{ $agency['label'] }} ({{ $agency['data']->count() }} รายการ)
+                                        {{ $agency['label'] }} (<span class="visible-row-count">{{ $agency['data']->count() }}</span> รายการ)
                                     </h6>
-                                    <button type="button"
-                                            class="btn btn-sm btn-primary"
-                                            style="background-color: var(--indigo-primary); border-color: var(--indigo-primary); border-radius: 8px; font-weight: 600;"
-                                            onclick="printAuditTab('{{ $agency['id'] }}')">
-                                        พิมพ์ Tab นี้
-                                    </button>
+
+                                    <div class="d-flex flex-wrap align-items-center" style="gap: 0.5rem;">
+                                        <select class="form-control form-control-sm conclusion-filter"
+                                                style="width: auto; min-width: 175px; border-radius: 8px;"
+                                                onchange="filterConclusion('{{ $agency['id'] }}', this.value)">
+                                            <option value="">Conclusion: ทั้งหมด</option>
+                                            @foreach ($conclusionOptions as $conc)
+                                                <option value="{{ $conc }}">{{ $conc }}</option>
+                                            @endforeach
+                                        </select>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-secondary"
+                                                style="border-radius: 8px; font-weight: 600;"
+                                                onclick="sortConclusion('{{ $agency['id'] }}')">
+                                            Sort Conclusion <span class="sort-indicator" id="sort-ind-{{ $agency['id'] }}"></span>
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-success"
+                                                style="border-radius: 8px; font-weight: 600;"
+                                                onclick="exportAuditTabExcel('{{ $agency['id'] }}')">
+                                            Export Excel
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-primary"
+                                                style="background-color: var(--indigo-primary); border-color: var(--indigo-primary); border-radius: 8px; font-weight: 600;"
+                                                onclick="printAuditTab('{{ $agency['id'] }}')">
+                                            พิมพ์เอกสาร
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div class="table-responsive">
-                                    <table class="table modern-table">
+                                    <table class="table modern-table" id="table-{{ $agency['id'] }}">
                                         <thead>
                                             <tr>
-                                                <th>Conclusion</th>
+                                                <th class="sortable-header" onclick="sortConclusion('{{ $agency['id'] }}')">
+                                                    Conclusion <span class="sort-indicator" id="th-sort-{{ $agency['id'] }}"></span>
+                                                </th>
                                                 <th>Document</th>
                                                 <th>Description</th>
                                                 <th>Comment by MD or DMD</th>
@@ -418,7 +472,12 @@
                                         </thead>
                                         <tbody>
                                             @forelse ($agency['data'] as $item)
-                                                <tr>
+                                                @php
+                                                    $conclusionText = trim((string)($item->conclusion ?? ''));
+                                                    $actionText = trim((string)($item->action ?? ''));
+                                                @endphp
+                                                <tr data-conclusion="{{ $conclusionText }}"
+                                                    data-action="{{ $actionText }}">
                                                     <td>
                                                         {{ $item->conclusion }}@if(!empty($item->action)) ({{ $item->action }})@endif
                                                     </td>
@@ -431,7 +490,7 @@
                                                     <td>{{ $item->auditee_name }}</td>
                                                 </tr>
                                             @empty
-                                                <tr>
+                                                <tr class="empty-row">
                                                     <td colspan="6" class="text-center text-muted py-4">
                                                         ไม่พบข้อมูลตามเงื่อนไขที่เลือก
                                                     </td>
@@ -454,6 +513,8 @@
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
 
 <script>
+    const conclusionSortState = {};
+
     function activateTabByHash(hash) {
         if (!hash) return;
         const targetLink = document.querySelector('#auditTab a[href="' + hash + '"]');
@@ -471,6 +532,166 @@
         targetLink.classList.add('active');
         targetLink.setAttribute('aria-selected', 'true');
         targetPane.classList.add('active', 'show');
+    }
+
+    function updateVisibleRowCount(paneId) {
+        const pane = document.getElementById(paneId);
+        if (!pane) return;
+        const tbody = pane.querySelector('tbody');
+        if (!tbody) return;
+
+        const dataRows = Array.from(tbody.querySelectorAll('tr:not(.empty-row):not(.filtered-empty-row)'));
+        const visibleCount = dataRows.filter(function (row) {
+            return row.style.display !== 'none';
+        }).length;
+
+        const countEl = pane.querySelector('.visible-row-count');
+        if (countEl) {
+            countEl.textContent = visibleCount;
+        }
+
+        let emptyMsgRow = tbody.querySelector('tr.filtered-empty-row');
+        if (dataRows.length > 0 && visibleCount === 0) {
+            if (!emptyMsgRow) {
+                emptyMsgRow = document.createElement('tr');
+                emptyMsgRow.className = 'filtered-empty-row';
+                emptyMsgRow.innerHTML = '<td colspan="6" class="text-center text-muted py-4">ไม่พบข้อมูลตาม Conclusion ที่เลือก</td>';
+                tbody.appendChild(emptyMsgRow);
+            }
+        } else if (emptyMsgRow) {
+            emptyMsgRow.remove();
+        }
+    }
+
+    function filterConclusion(paneId, selectedValue) {
+        const pane = document.getElementById(paneId);
+        if (!pane) return;
+        const rows = pane.querySelectorAll('tbody tr:not(.empty-row):not(.filtered-empty-row)');
+        const target = (selectedValue || '').trim().toLowerCase();
+
+        rows.forEach(function (row) {
+            const val = (row.getAttribute('data-conclusion') || '').trim().toLowerCase();
+            row.style.display = (!target || val === target) ? '' : 'none';
+        });
+
+        updateVisibleRowCount(paneId);
+    }
+
+    // Sort (เรียงลำดับ) ตาม Conclusion แบบ 3 สถานะ: asc -> desc -> เดิม
+    function sortConclusion(paneId) {
+        const pane = document.getElementById(paneId);
+        if (!pane) return;
+        const tbody = pane.querySelector('tbody');
+        if (!tbody) return;
+
+        const rows = Array.from(tbody.querySelectorAll('tr:not(.empty-row):not(.filtered-empty-row)'));
+        if (rows.length <= 1) return;
+
+        rows.forEach(function (row, idx) {
+            if (row.getAttribute('data-orig-index') === null) {
+                row.setAttribute('data-orig-index', idx);
+            }
+        });
+
+        const currentDir = conclusionSortState[paneId] || 'none';
+        const nextDir = currentDir === 'none' ? 'asc' : (currentDir === 'asc' ? 'desc' : 'none');
+        conclusionSortState[paneId] = nextDir;
+
+        rows.sort(function (a, b) {
+            if (nextDir === 'none') {
+                return Number(a.getAttribute('data-orig-index')) - Number(b.getAttribute('data-orig-index'));
+            }
+            const cA = (a.getAttribute('data-conclusion') || '').trim();
+            const cB = (b.getAttribute('data-conclusion') || '').trim();
+            const cmp = cA.localeCompare(cB, 'th', { sensitivity: 'base' });
+            if (cmp !== 0) {
+                return nextDir === 'asc' ? cmp : -cmp;
+            }
+            const aA = (a.getAttribute('data-action') || '').trim();
+            const aB = (b.getAttribute('data-action') || '').trim();
+            return nextDir === 'asc'
+                ? aA.localeCompare(aB, 'th', { sensitivity: 'base' })
+                : aB.localeCompare(aA, 'th', { sensitivity: 'base' });
+        });
+
+        rows.forEach(function (row) {
+            tbody.appendChild(row);
+        });
+
+        const indicatorText = nextDir === 'asc' ? '▲' : (nextDir === 'desc' ? '▼' : '');
+        const btnInd = document.getElementById('sort-ind-' + paneId);
+        const thInd = document.getElementById('th-sort-' + paneId);
+        if (btnInd) btnInd.textContent = indicatorText;
+        if (thInd) thInd.textContent = indicatorText;
+
+        updateVisibleRowCount(paneId);
+    }
+
+    function escapeXml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&apos;');
+    }
+
+    function exportAuditTabExcel(paneId) {
+        const pane = document.getElementById(paneId);
+        if (!pane) return;
+
+        const agency = pane.getAttribute('data-agency') || 'Audit';
+        const yearVal = document.getElementById('audit_year')?.value || 'ทั้งหมด';
+        const roundVal = document.getElementById('audit_round')?.value || 'ทั้งหมด';
+        const table = pane.querySelector('table.modern-table');
+        if (!table) return;
+
+        const headers = Array.from(table.querySelectorAll('thead th')).map(function (th) {
+            return th.innerText.replace(/[▲▼]/g, '').trim();
+        });
+
+        const visibleRows = Array.from(table.querySelectorAll('tbody tr:not(.empty-row):not(.filtered-empty-row)'))
+            .filter(function (tr) {
+                return tr.style.display !== 'none';
+            });
+
+        let rowsXml = '';
+        rowsXml += '<Row>';
+        headers.forEach(function (h) {
+            rowsXml += '<Cell><Data ss:Type="String">' + escapeXml(h) + '</Data></Cell>';
+        });
+        rowsXml += '</Row>';
+
+        visibleRows.forEach(function (tr) {
+            const cells = Array.from(tr.querySelectorAll('td')).map(function (td) {
+                return td.innerText.replace(/\r?\n+/g, ' ').trim();
+            });
+            rowsXml += '<Row>';
+            cells.forEach(function (val) {
+                rowsXml += '<Cell><Data ss:Type="String">' + escapeXml(val) + '</Data></Cell>';
+            });
+            rowsXml += '</Row>';
+        });
+
+        const workbookXml =
+            '<?xml version="1.0" encoding="UTF-8"?>' +
+            '<?mso-application progid="Excel.Sheet"?>' +
+            '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"' +
+            ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+            '<Worksheet ss:Name="' + escapeXml(agency.substring(0, 31)) + '">' +
+            '<Table>' + rowsXml + '</Table>' +
+            '</Worksheet></Workbook>';
+
+        const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeAgency = agency.replace(/[\\/:*?"<>|]/g, '_');
+        a.href = url;
+        a.download = 'InternalAudit_' + safeAgency + '_Y' + yearVal + '_R' + roundVal + '.xls';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
     }
 
     function printAuditTab(paneId) {
