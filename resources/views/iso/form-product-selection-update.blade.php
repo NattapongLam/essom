@@ -534,10 +534,14 @@
 
                     <!-- ส่วนที่ 4: หมายเหตุเพิ่มเติม -->
                     <div class="row mb-4">
-                        <div class="col-12">
-                            <label class="font-weight-500 text-secondary" for="product_selection_hd_remark">หมายเหตุ</label>
-                            <textarea class="form-control" name="product_selection_hd_remark" rows="3" disabled>{{$hd->product_selection_hd_remark}}</textarea>
-                        </div>                    
+                        <div class="col-6 mb-3">
+                                <label class="font-weight-500 text-secondary" for="product_selection_hd_remark">หมายเหตุเพิ่มเติม (ผู้ประเมินสินค้า)</label>
+                                <textarea class="form-control" name="product_selection_hd_remark" rows="3" placeholder="ระบุหมายเหตุการประเมินที่นี่...">{{ $hd->product_selection_hd_remark }}</textarea>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="font-weight-500 text-secondary" for="product_selection_hd_remark1">หมายเหตุเพิ่มเติม (ผู้ประเมินบริการ)</label>
+                                <textarea class="form-control" name="product_selection_hd_remark1" rows="3" placeholder="ระบุหมายเหตุการประเมินที่นี่...">{{ $hd->product_selection_hd_remark1 }}</textarea>
+                            </div>                    
                     </div>
 
                     <!-- ส่วนที่ 5: ลายเซ็นและการอนุมัติ -->
