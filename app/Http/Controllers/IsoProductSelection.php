@@ -233,6 +233,7 @@ class IsoProductSelection extends Controller
                 'approved_by2' => $request->approved_by2,
                 'product_selection_hd_group' => $request->product_selection_hd_group,
                 'product_selection_hd_department' => $request->product_selection_hd_department,
+                'product_selection_hd_type' => $request->product_selection_hd_type
             ];
             try{
                 DB::beginTransaction();
