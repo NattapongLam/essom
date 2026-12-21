@@ -612,83 +612,12 @@ class IsoProductSelection extends Controller
         $hd = ProductSelectionHd::findOrFail($id);
 
         DB::transaction(function () use ($request, $hd) {
-            // 1. อัปเดตข้อมูลส่วนหัวและผู้ประเมิน/ผู้อนุมัติ
             $hd->update([
-                'product_selection_hd_type'       => $request->product_selection_hd_type,
-                'product_selection_hd_group'      => $request->product_selection_hd_group,
-                'product_selection_hd_department' => $request->product_selection_hd_department,
-                'product_type1'                   => $request->product_type1,
-                'product_type2'                   => $request->product_type2,
-                'product_type3'                   => $request->product_type3,
-                'product_type4'                   => $request->product_type4,
-                'product_selection_hd_remark'     => $request->product_selection_hd_remark,
-                'requested_by'                    => $request->requested_by,
-                'requested_date'                  => $request->requested_date,
-                'reviewed_by'                     => $request->reviewed_by,
-                'reviewed_date'                   => $request->reviewed_date,
-                'approved_by1'                    => $request->approved_by1,
-                'approved_date1'                  => $request->approved_date1,
                 'assessor_by'                     => $request->assessor_by,
                 'assessor_date'                   => $request->assessor_date,
                 'purchase_by'                     => $request->purchase_by,
                 'purchase_date'                   => $request->purchase_date,
-                'approved_by2'                    => $request->approved_by2,
-                'approved_date2'                  => $request->approved_date2,
             ]);
-
-            // 2. อัปเดต/เพิ่ม รายละเอียดผู้ขายและผลการตรวจเยี่ยม (DT)
-            $dtIds = $request->input('product_selection_dt_id', []);
-            $listNos = $request->input('product_selection_dt_listno', []);
-            $vendors = $request->input('product_selection_dt_vendor', []);
-            $vendorNames = $request->input('product_selection_dt_vendor_name', []);
-            $vendorTels = $request->input('product_selection_dt_vendor_tel', []);
-            $vendorEmails = $request->input('product_selection_dt_vendor_email', []);
-            $vendorRemarks = $request->input('product_selection_dt_vendor_remark', []);
-            $brands = $request->input('product_selection_dt_brand', []);
-            $gradeA = $request->input('product_selection_hd_grade_a', []);
-            $gradeB = $request->input('product_selection_hd_grade_b', []);
-            $gradeC = $request->input('product_selection_hd_grade_c', []);
-            $res1 = $request->input('product_selection_hd_results1', []);
-            $res2 = $request->input('product_selection_hd_results2', []);
-            $res3 = $request->input('product_selection_hd_results3', []);
-            $dtRemarks = $request->input('product_selection_dt_remark', []);
-            $files = $request->file('product_selection_dt_file', []);
-
-            foreach ($dtIds as $i => $dtId) {
-                $dtData = [
-                    'product_selection_hd_id'            => $hd->product_selection_hd_id,
-                    'product_selection_dt_listno'        => $listNos[$i] ?? ($i + 1),
-                    'product_selection_dt_vendor'        => $vendors[$i] ?? null,
-                    'product_selection_dt_vendor_name'   => $vendorNames[$i] ?? null,
-                    'product_selection_dt_vendor_tel'    => $vendorTels[$i] ?? null,
-                    'product_selection_dt_vendor_email'  => $vendorEmails[$i] ?? null,
-                    'product_selection_dt_vendor_remark' => $vendorRemarks[$i] ?? null,
-                    'product_selection_dt_brand'         => $brands[$i] ?? null,
-                    'product_selection_hd_grade_a'       => $gradeA[$i] ?? 0,
-                    'product_selection_hd_grade_b'       => $gradeB[$i] ?? null,
-                    'product_selection_hd_grade_c'       => $gradeC[$i] ?? 0,
-                    'product_selection_hd_results1'      => $res1[$i] ?? 0,
-                    'product_selection_hd_results2'      => $res2[$i] ?? 0,
-                    'product_selection_hd_results3'      => $res3[$i] ?? 0,
-                    'product_selection_dt_remark'        => $dtRemarks[$i] ?? null,
-                    'product_selection_dt_flag'          => true,
-                ];
-
-                if (!empty($files[$i])) {
-                    $path = $files[$i]->store('public/product-selection');
-                    $dtData['product_selection_dt_file'] = str_replace('public/', 'storage/', $path);
-                }
-
-                if ((int) $dtId > 0) {
-                    ProductSelectionDt::where('product_selection_dt_id', $dtId)
-                        ->where('product_selection_hd_id', $hd->product_selection_hd_id)
-                        ->update($dtData);
-                } else {
-                    ProductSelectionDt::create($dtData);
-                }
-            }
-
-            // 3. อัปเดตผลประเมินเดิม (SUB)
             $subIds = $request->input('product_selection_sub_id', []);
             $resultFields = [];
             for ($group = 1; $group <= 4; $group++) {
