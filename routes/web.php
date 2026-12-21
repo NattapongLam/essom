@@ -307,6 +307,8 @@ Route::group([
 Route::group([
     'middleware' =>  ['auth','permission:iso-productselection']
 ],function(){
+    Route::get('/product-selection-evaluation/{id}', [App\Http\Controllers\IsoProductSelection::class, 'evaluation'])->name('product-selection.evaluation');
+    Route::put('/product-selection-evaluation/{id}', [App\Http\Controllers\IsoProductSelection::class, 'updateEvaluation'])->name('product-selection.evaluation.update');
     Route::resource('/product-selection' , App\Http\Controllers\IsoProductSelection::class);
     Route::post('/cancelProductSelectionHd' , [App\Http\Controllers\IsoProductSelection::class , 'cancelProductSelectionHd']);
     Route::post('/cancelProductSelectionDt' , [App\Http\Controllers\IsoProductSelection::class , 'cancelProductSelectionDt']);

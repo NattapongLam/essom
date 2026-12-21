@@ -242,7 +242,10 @@
                                             </a>
                                         </td>
                                         <td>
-                                            <a href="{{route('product-selection.edit',$item->product_selection_hd_id)}}" class="btn btn-action btn-sm" style="background-color: #f59e0b; color: white;" title="ประเมิน">
+                                            <a href="{{ route('product-selection.evaluation', $item->product_selection_hd_id) }}" 
+                                            class="btn btn-action btn-sm" 
+                                            style="background-color: #f59e0b; color: white;" 
+                                            title="ประเมิน">
                                                 <i class="fas fa-star"></i>
                                             </a>
                                         </td>
