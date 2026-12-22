@@ -464,19 +464,19 @@
             tr.innerHTML = `
                 <td class="row-number font-weight-bold text-muted">${rowCount}</td>
                 <td>
-                    <textarea name="agenda_topic[]" class="table-input" rows="7" placeholder="หัวข้อการประชุม" >${data.topic || ''}</textarea>
+                    <textarea name="agenda_topic[]" class="table-input" rows="15" placeholder="หัวข้อการประชุม" >${data.topic || ''}</textarea>
                 </td>
                 <td>
-                    <input type="text" name="agenda_type[]" class="table-input" placeholder="วาระการประชุม" value="${data.type || ''}">
+                    <textarea type="text" name="agenda_type[]" class="table-input" rows="7" placeholder="วาระการประชุม">${data.type || ''}</textarea>
                 </td>
                 <td>
-                    <input type="text" name="reporter[]" class="table-input" placeholder="ผู้รายงาน" value="${data.reporter || ''}">
+                    <textarea type="text" name="reporter[]" class="table-input"  rows="7" placeholder="ผู้รายงาน">${data.reporter || ''}</textarea>
                 </td>
                 <td>
-                    <input type="text" name="chairman[]" class="table-input" placeholder="ประธาน" value="${data.chairman || ''}">
+                    <textarea type="text" name="chairman[]" class="table-input" rows="7" placeholder="ประธาน">${data.chairman || ''}</textarea>
                 </td>
                 <td>
-                    <input type="text" name="agenda_time[]" class="table-input text-center" value="${data.time || ''}">
+                    <textarea type="text" name="agenda_time[]" class="table-input" rows="7" >${data.time || ''}</textarea>
                 </td>
                 <td>
                     <button type="button" class="btn-remove-row btn-delete-row" title="ลบแถว">
