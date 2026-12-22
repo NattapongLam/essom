@@ -57,6 +57,10 @@ class IsoProductSelection extends Controller
             'requested_by' => ['required'],
             'requested_date' => ['required'],
         ]);
+
+        $now = Carbon::now();
+        $userName = Auth::user()->name ?? null;
+
         $data = [
             'product_type1' => $request->product_type1,
             'product_type2' => $request->product_type2,
@@ -65,100 +69,112 @@ class IsoProductSelection extends Controller
             'requested_by' => $request->requested_by,
             'requested_date' => $request->requested_date,
             'product_selection_hd_flag' => true,
-            'created_at' => Carbon::now(),
+            'created_at' => $now,
             'reviewed_by' => $request->reviewed_by,
             'approved_by1' => $request->approved_by1,
             'assessor_by' => $request->assessor_by,
             'approved_by2' => $request->approved_by2,
-            'reviewed_status' => "N",
-            'approved_status1' => "N",
-            'assessor_status' => "N",
-            'approved_status2' => "N",
+            'reviewed_status' => 'N',
+            'approved_status1' => 'N',
+            'assessor_status' => 'N',
+            'approved_status2' => 'N',
             'product_selection_hd_type' => $request->product_selection_hd_type,
             'purchase_by' => $request->purchase_by,
             'product_selection_hd_group' => $request->product_selection_hd_group,
             'product_selection_hd_department' => $request->product_selection_hd_department,
         ];
-        try{
+
+        try {
             DB::beginTransaction();
+
             $insertHD = ProductSelectionHd::create($data);
-            foreach ($request->product_selection_dt_listno as $key => $value) { 
+
+            $listNos = $request->product_selection_dt_listno ?? [];
+            foreach ($listNos as $key => $value) {
                 $data_dt = [
                     'product_selection_hd_id' => $insertHD->product_selection_hd_id,
-                    'product_selection_dt_listno' => $request->product_selection_dt_listno[$key],
-                    'product_selection_dt_vendor' => $request->product_selection_dt_vendor[$key],
-                    'product_selection_dt_brand' => $request->product_selection_dt_brand[$key],
-                    'product_selection_hd_grade_a' => $request->product_selection_hd_grade_a[$key],
-                    'product_selection_hd_grade_b' => $request->product_selection_hd_grade_b[$key],
-                    'product_selection_hd_grade_c' => $request->product_selection_hd_grade_c[$key],
-                    'product_selection_hd_results1' => $request->product_selection_hd_results1[$key],
-                    'product_selection_hd_results2' => $request->product_selection_hd_results2[$key],
-                    'product_selection_hd_results3' => $request->product_selection_hd_results3[$key],
-                    'product_selection_dt_remark' => $request->product_selection_dt_remark[$key],
+                    'product_selection_dt_listno' => $request->product_selection_dt_listno[$key] ?? null,
+                    'product_selection_dt_vendor' => $request->product_selection_dt_vendor[$key] ?? null,
+                    'product_selection_dt_brand' => $request->product_selection_dt_brand[$key] ?? null,
+                    'product_selection_hd_grade_a' => $request->product_selection_hd_grade_a[$key] ?? null,
+                    'product_selection_hd_grade_b' => $request->product_selection_hd_grade_b[$key] ?? null,
+                    'product_selection_hd_grade_c' => $request->product_selection_hd_grade_c[$key] ?? null,
+                    'product_selection_hd_results1' => $request->product_selection_hd_results1[$key] ?? null,
+                    'product_selection_hd_results2' => $request->product_selection_hd_results2[$key] ?? null,
+                    'product_selection_hd_results3' => $request->product_selection_hd_results3[$key] ?? null,
+                    'product_selection_dt_remark' => $request->product_selection_dt_remark[$key] ?? null,
                     'product_selection_dt_flag' => true,
-                    'person_at' => Auth::user()->name,
-                    'created_at'  => Carbon::now(),
-                    'product_selection_dt_vendor_name' => $request->product_selection_dt_vendor_name[$key],
-                    'product_selection_dt_vendor_tel' => $request->product_selection_dt_vendor_tel[$key],
-                    'product_selection_dt_vendor_email' => $request->product_selection_dt_vendor_email[$key],
-                    'product_selection_dt_vendor_remark' => $request->product_selection_dt_vendor_remark[$key],
-                ]; 
-                if ($request->hasFile('product_selection_dt_file') 
-                    && isset($request->file('product_selection_dt_file')[$key])) {
+                    'person_at' => $userName,
+                    'created_at' => $now,
+                    'product_selection_dt_vendor_name' => $request->product_selection_dt_vendor_name[$key] ?? null,
+                    'product_selection_dt_vendor_tel' => $request->product_selection_dt_vendor_tel[$key] ?? null,
+                    'product_selection_dt_vendor_email' => $request->product_selection_dt_vendor_email[$key] ?? null,
+                    'product_selection_dt_vendor_remark' => $request->product_selection_dt_vendor_remark[$key] ?? null,
+                ];
 
+                if ($request->hasFile('product_selection_dt_file')
+                    && isset($request->file('product_selection_dt_file')[$key])) {
                     $file = $request->file('product_selection_dt_file')[$key];
 
-                    $data_dt['product_selection_dt_file'] = $file->storeAs(
-                        'img/productselection',
-                        'IMG_' . Carbon::now()->format('YmdHis') . '_' . Str::random(5) . '.' . $file->extension()
-                    );
+                    if ($file) {
+                        $data_dt['product_selection_dt_file'] = $file->storeAs(
+                            'img/productselection',
+                            'IMG_' . $now->format('YmdHis') . '_' . Str::random(5) . '.' . $file->extension()
+                        );
+                    }
                 }
+
                 ProductSelectionDt::create($data_dt);
             }
+
             if ($request->has('evaluation')) {
-            foreach ($request->evaluation as $vendorIndex => $rows) {
+                foreach ($request->evaluation as $vendorIndex => $rows) {
+                    $subListNos = $rows['sub_listno'] ?? [];
 
-                // จำนวนรายการประเมิน เช่น 1–4
-                foreach ($rows['sub_listno'] as $i => $subListNo) {
+                    foreach ($subListNos as $i => $subListNo) {
+                        ProductSelectionSub::insert([
+                            'product_selection_hd_id' => $insertHD->product_selection_hd_id,
+                            'product_selection_sub_vendorlistno' => $rows['vendorlistno'][$i] ?? $vendorIndex,
+                            'product_selection_sub_listno' => $rows['sub_listno'][$i],
+                            'product_selection_sub_name' => $rows['sub_name'][$i] ?? null,
 
-                    ProductSelectionSub::insert([
-                        'product_selection_hd_id' => $insertHD->product_selection_hd_id,
-                        'product_selection_sub_vendorlistno' => $rows['vendorlistno'][$key], 
-                        'product_selection_sub_listno' => $rows['sub_listno'][$i],
-                        'product_selection_sub_name' => $rows['sub_name'][$i],
+                            // results group 1 (ดี / พอใช้ / ไม่ดี)
+                            'product_selection_hd_results1_1' => $rows['results1_' . $subListNo . '_1'] ?? 0,
+                            'product_selection_hd_results1_2' => $rows['results1_' . $subListNo . '_2'] ?? 0,
+                            'product_selection_hd_results1_3' => $rows['results1_' . $subListNo . '_3'] ?? 0,
 
-                        // results group 1 (ดี / พอใช้ / ไม่ดี)
-                        'product_selection_hd_results1_1' => $rows['results1_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results1_2' => $rows['results1_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results1_3' => $rows['results1_'.$subListNo][$i] ?? 0,
+                            // ตัดออกจากหน้า View แล้ว จึงกำหนดค่าเริ่มต้นเป็น 0
+                            'product_selection_hd_results2_1' => 0,
+                            'product_selection_hd_results2_2' => 0,
+                            'product_selection_hd_results2_3' => 0,
 
-                        // results group 2
-                        'product_selection_hd_results2_1' => $rows['results2_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results2_2' => $rows['results2_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results2_3' => $rows['results2_'.$subListNo][$i] ?? 0,
+                            'product_selection_hd_results3_1' => 0,
+                            'product_selection_hd_results3_2' => 0,
+                            'product_selection_hd_results3_3' => 0,
 
-                        // results group 3
-                        'product_selection_hd_results3_1' => $rows['results3_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results3_2' => $rows['results3_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results3_3' => $rows['results3_'.$subListNo][$i] ?? 0,
+                            'product_selection_hd_results4_1' => 0,
+                            'product_selection_hd_results4_2' => 0,
+                            'product_selection_hd_results4_3' => 0,
 
-                        // results group 4
-                        'product_selection_hd_results4_1' => $rows['results4_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results4_2' => $rows['results4_'.$subListNo][$i] ?? 0,
-                        'product_selection_hd_results4_3' => $rows['results4_'.$subListNo][$i] ?? 0,
-
-                        'person_at' => Auth::user()->name,
-                        'created_at' => Carbon::now(),
-                    ]);
+                            'person_at' => $userName,
+                            'created_at' => $now,
+                        ]);
+                    }
                 }
             }
-        }
+
             DB::commit();
-            return redirect()->route('product-selection.index')->with('success', 'บันทึกข้อมูลสำเร็จ');
-        }catch(\Exception $e){
+
+            return redirect()
+                ->route('product-selection.index')
+                ->with('success', 'บันทึกข้อมูลสำเร็จ');
+        } catch (\Exception $e) {
+            DB::rollBack();
             Log::error($e->getMessage());
-            dd($e->getMessage());
-            return redirect()->route('product-selection.index')->with('error', 'บันทึกข้อมูลไม่สำเร็จ');
+
+            return redirect()
+                ->route('product-selection.index')
+                ->with('error', 'บันทึกข้อมูลไม่สำเร็จ');
         }
     }
 
@@ -337,20 +353,17 @@ class IsoProductSelection extends Controller
                                 'product_selection_hd_results1_2' => $request->input("results1_{$subListNo}.{$i}",0),
                                 'product_selection_hd_results1_3' => $request->input("results1_{$subListNo}.{$i}",0),
 
-                                // group 2
-                                'product_selection_hd_results2_1' => $request->input("results2_{$subListNo}.{$i}",0),
-                                'product_selection_hd_results2_2' => $request->input("results2_{$subListNo}.{$i}",0),
-                                'product_selection_hd_results2_3' => $request->input("results2_{$subListNo}.{$i}",0),
+                                'product_selection_hd_results2_1' => 0,
+                                'product_selection_hd_results2_2' => 0,
+                                'product_selection_hd_results2_3' => 0,
 
-                                // group 3
-                                'product_selection_hd_results3_1' => $request->input("results3_{$subListNo}.{$i}",0),
-                                'product_selection_hd_results3_2' => $request->input("results3_{$subListNo}.{$i}",0),
-                                'product_selection_hd_results3_3' => $request->input("results3_{$subListNo}.{$i}",0),
+                                'product_selection_hd_results3_1' => 0,
+                                'product_selection_hd_results3_2' => 0,
+                                'product_selection_hd_results3_3' => 0,
 
-                                // group 4
-                                'product_selection_hd_results4_1' => $request->input("results4_{$subListNo}.{$i}",0),
-                                'product_selection_hd_results4_2' => $request->input("results4_{$subListNo}.{$i}",0),
-                                'product_selection_hd_results4_3' => $request->input("results4_{$subListNo}.{$i}",0),
+                                'product_selection_hd_results4_1' => 0,
+                                'product_selection_hd_results4_2' => 0,
+                                'product_selection_hd_results4_3' => 0,
 
                                 'person_at' => Auth::user()->name,
                             ];
@@ -656,7 +669,7 @@ class IsoProductSelection extends Controller
                         'product_selection_sub_name'       => $subNames[$rowIdx] ?? '',
                     ];
 
-                    for ($group = 1; $group <= 4; $group++) {
+                    for ($group = 1; $group <= 1; $group++) {
                         $key = "results{$group}_{$listNo}";
                         $vals = $evalBlock[$key] ?? [];
                         for ($grade = 1; $grade <= 3; $grade++) {

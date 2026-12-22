@@ -494,27 +494,14 @@
                                                     <tr>
                                                         <th rowspan="2" class="sticky-col" style="width: 55px;">ลำดับ</th>
                                                         <th rowspan="2" class="text-left sticky-col" style="left: 55px; min-width: 200px;">รายการประเมิน</th>
-                                                        <th colspan="3">(1) คุณภาพสินค้า</th>
-                                                        <th colspan="3">(2) ความเรียบร้อย</th>
-                                                        <th colspan="3">(3) การบริการ</th>
-                                                        <th colspan="3">(4) หลังการขาย</th>
+                                                        <th colspan="3"></th>
                                                     </tr>
                                                     <tr>
                                                         <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
                                                         <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
                                                         <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
 
-                                                        <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
-                                                        <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
-                                                        <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
-
-                                                        <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
-                                                        <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
-                                                        <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
-
-                                                        <th class="small" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
-                                                        <th class="small" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
-                                                        <th class="small" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
+                                                       
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -526,7 +513,7 @@
                                                                 <input type="hidden" name="product_selection_sub_id[]" value="{{ $item->product_selection_sub_id }}">
                                                             </td>
 
-                                                            @for ($group = 1; $group <= 4; $group++)
+                                                            @for ($group = 1; $group <= 1; $group++)
                                                                 @for ($grade = 1; $grade <= 3; $grade++)
                                                                     @php
                                                                         $field = "product_selection_hd_results{$group}_{$grade}";
