@@ -647,27 +647,13 @@ function addEvaluationSection(index) {
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center sticky-col" style="min-width: 210px;">รายการประเมิน</th>
-                            <th colspan="3" class="text-center">( 1 ) คุณภาพ</th>
-                            <th colspan="3" class="text-center">( 2 ) ความเรียบร้อย</th>
-                            <th colspan="3" class="text-center">( 3 ) บริการผู้ขาย</th>
-                            <th colspan="3" class="text-center">( 4 ) บริการหลังการขาย</th>
+                            <th colspan="3"></th>                            
                         </tr>
                         <tr>
                             <th class="text-center" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
                             <th class="text-center" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
                             <th class="text-center" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
                             
-                            <th class="text-center" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
-                            <th class="text-center" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
-                            <th class="text-center" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
-                            
-                            <th class="text-center" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
-                            <th class="text-center" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
-                            <th class="text-center" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
-                            
-                            <th class="text-center" style="background:#f0fdf4!important; color:#166534!important;">ดี</th>
-                            <th class="text-center" style="background:#fefce8!important; color:#854d0e!important;">พอใช้</th>
-                            <th class="text-center" style="background:#fef2f2!important; color:#991b1b!important;">ไม่ดี</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -699,7 +685,7 @@ function createEvaluationRow(no, title, index) {
 
 function createSelectCells(index, subNo) {
     let html = "";
-    for (let group = 1; group <= 4; group++) {
+    for (let group = 1; group <= 1; group++) {
         for (let grade = 1; grade <= 3; grade++) {
             html += `
                 <td>
