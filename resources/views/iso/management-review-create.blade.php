@@ -467,16 +467,16 @@
                     <textarea name="agenda_topic[]" class="table-input" rows="15" placeholder="หัวข้อการประชุม" >${data.topic || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="agenda_type[]" class="table-input" rows="7" placeholder="วาระการประชุม">${data.type || ''}</textarea>
+                    <textarea type="text" name="agenda_type[]" class="table-input" rows="15" placeholder="วาระการประชุม">${data.type || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="reporter[]" class="table-input"  rows="7" placeholder="ผู้รายงาน">${data.reporter || ''}</textarea>
+                    <textarea type="text" name="reporter[]" class="table-input"  rows="15" placeholder="ผู้รายงาน">${data.reporter || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="chairman[]" class="table-input" rows="7" placeholder="ประธาน">${data.chairman || ''}</textarea>
+                    <textarea type="text" name="chairman[]" class="table-input" rows="15" placeholder="ประธาน">${data.chairman || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="agenda_time[]" class="table-input" rows="7" >${data.time || ''}</textarea>
+                    <textarea type="text" name="agenda_time[]" class="table-input" rows="15" >${data.time || ''}</textarea>
                 </td>
                 <td>
                     <button type="button" class="btn-remove-row btn-delete-row" title="ลบแถว">

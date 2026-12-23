@@ -255,7 +255,7 @@
                         <div>
                             <h4 class="font-weight-bold mb-1 text-white">ESSOM CO., LTD.</h4>
                             <h6 class="mb-0 text-white-50 font-weight-normal" style="font-size: 1.05rem;">
-                                แก้ไขหนังสือเชิญประชุมทบทวนโดยฝ่ายบริหาร (MANAGEMENT REVIEW)
+                                หนังสือเชิญประชุมทบทวนโดยฝ่ายบริหาร (MANAGEMENT REVIEW)
                             </h6>
                         </div>
                         <div>
@@ -459,16 +459,16 @@
                     <textarea name="agenda_topic[]" class="table-input"  rows="15" placeholder="หัวข้อการประชุม">${data.agenda_topic || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="agenda_type[]" class="table-input" rows="7" placeholder="วาระการประชุม">${data.agenda_type || ''}</textarea>
+                    <textarea type="text" name="agenda_type[]" class="table-input" rows="15" placeholder="วาระการประชุม">${data.agenda_type || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="reporter[]" class="table-input" rows="7" placeholder="ผู้รายงาน">${data.reporter || ''}</textarea>
+                    <textarea type="text" name="reporter[]" class="table-input" rows="15" placeholder="ผู้รายงาน">${data.reporter || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="chairman[]" class="table-input" rows="7"  placeholder="ประธาน">${data.chairman || ''}</textarea>
+                    <textarea type="text" name="chairman[]" class="table-input" rows="15"  placeholder="ประธาน">${data.chairman || ''}</textarea>
                 </td>
                 <td>
-                    <textarea type="text" name="agenda_time[]" class="table-input" rows="7">${data.agenda_time || ''}</textarea>
+                    <textarea type="text" name="agenda_time[]" class="table-input" rows="15">${data.agenda_time || ''}</textarea>
                 </td>
                 <td>
                     <button type="button" class="btn-remove-row btn-delete-row" title="ลบแถว">
