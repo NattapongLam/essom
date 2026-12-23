@@ -626,7 +626,6 @@
 
         updateVisibleRowCount(paneId);
     }
-
     function escapeXml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
@@ -635,7 +634,6 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;');
     }
-
     function exportAuditTabExcel(paneId) {
         const pane = document.getElementById(paneId);
         if (!pane) return;
