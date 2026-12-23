@@ -626,6 +626,7 @@
 
         updateVisibleRowCount(paneId);
     }
+
     function escapeXml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
@@ -634,6 +635,7 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;');
     }
+
     function exportAuditTabExcel(paneId) {
         const pane = document.getElementById(paneId);
         if (!pane) return;
@@ -672,8 +674,8 @@
         });
 
         const workbookXml =
-            '<?xml version="1.0" encoding="UTF-8"?>' +
-            '<?mso-application progid="Excel.Sheet"?>' +
+            '<' + '?xml version="1.0" encoding="UTF-8"?>' +
+            '<' + '?mso-application progid="Excel.Sheet"?>' +
             '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"' +
             ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
             '<Worksheet ss:Name="' + escapeXml(agency.substring(0, 31)) + '">' +
