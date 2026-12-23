@@ -148,7 +148,7 @@
         border-bottom: 1px solid #e2e8f0;
         padding: 0.5rem;
         font-size: 0.875rem;
-        vertical-align: middle;
+        vertical-align: top;
     }
 
     .table-input {
@@ -164,6 +164,10 @@
         border-color: var(--indigo-primary);
         outline: none;
         box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    }
+
+    .print-text {
+        display: none;
     }
 
     .signature-card {
@@ -249,7 +253,10 @@
        ========================================== */
     @media print {
         .card-header,
+        .custom-card-header,
         .d-flex.justify-content-end,
+        #btnAddRow,
+        .btn-remove-row,
         button,
         .btn,
         nav,
@@ -261,20 +268,21 @@
         }
 
         @page {
-            size: A4;
-            margin: 10mm 15mm;
+            size: A4 portrait;
+            margin: 10mm 12mm;
         }
 
         body {
             background-color: #ffffff !important;
             color: #000000 !important;
-            font-size: 13px;
+            font-size: 12px;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
 
         .container-fluid,
-        .col-xl-10 {
+        .col-xl-10,
+        .card-body {
             width: 100% !important;
             max-width: 100% !important;
             padding: 0 !important;
@@ -284,40 +292,67 @@
         .custom-card {
             box-shadow: none !important;
             border: none !important;
+            overflow: visible !important;
         }
 
-        .card-body {
-            padding: 0 !important;
+        .print-doc-header {
+            display: block !important;
+            border-bottom: 2px solid #1e1b4b;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
 
-        .form-control-custom,
-        .form-inline-input,
-        .table-input {
-            border: none !important;
-            border-bottom: 1px solid #94a3b8 !important;
-            border-radius: 0 !important;
-            background: transparent !important;
-            padding: 2px 4px !important;
-            box-shadow: none !important;
-        }
-
-        textarea.table-input {
-            border: 1px solid #cbd5e1 !important;
-            resize: none;
+        .table-responsive {
+            overflow: visible !important;
         }
 
         .table-modern-form {
-            border: 1px solid #94a3b8 !important;
+            overflow: visible !important;
+            table-layout: fixed !important;
+            width: 100% !important;
+            border: 1px solid #64748b !important;
+        }
+
+        .table-modern-form th:last-child,
+        .table-modern-form td:last-child {
+            display: none !important;
         }
 
         .table-modern-form thead th {
             background-color: #f1f5f9 !important;
             color: #000000 !important;
-            border-bottom: 2px solid #94a3b8 !important;
+            border-bottom: 2px solid #64748b !important;
+            font-size: 11px;
         }
 
         .table-modern-form tbody td {
-            border-bottom: 1px solid #cbd5e1 !important;
+            border-bottom: 1px solid #94a3b8 !important;
+        }
+
+        .table-modern-form textarea.table-input {
+            display: none !important;
+        }
+
+        .print-text {
+            display: block !important;
+            white-space: pre-wrap !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            text-align: left;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #000000;
+        }
+
+        .form-control-custom,
+        .form-inline-input {
+            border: none !important;
+            border-bottom: 1px solid #64748b !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 1px 4px !important;
+            box-shadow: none !important;
+            max-width: 100% !important;
         }
 
         .recipient-card,
@@ -325,33 +360,42 @@
         .signature-card,
         .note-box {
             background-color: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
+            border: 1px solid #94a3b8 !important;
             box-shadow: none !important;
         }
 
-        /* บังคับให้รายชื่อ 2 คอลัมน์แสดงเค้าโครงคู่ขนานกันตอนพิมพ์ */
         .recipient-card .row > div {
             flex: 0 0 50% !important;
             max-width: 50% !important;
         }
 
-        tr, .signature-card, .recipient-card {
+        .signature-card,
+        .recipient-card,
+        .note-box {
             page-break-inside: avoid;
         }
+
+        tr {
+            page-break-inside: auto;
+        }
+    }
+
+    .print-doc-header {
+        display: none;
     }
 </style>
 
 <div class="container-fluid py-4">
-    <div class="row justify-content-center">  
+    <div class="row justify-content-center">
         <div class="col-xl-10 col-12">
             <div class="card custom-card">
-                <!-- Header -->
+                <!-- Header (หน้าจอ) -->
                 <div class="card-header custom-card-header">
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                         <div>
                             <h4 class="font-weight-bold mb-1 text-white">ESSOM CO., LTD.</h4>
                             <h6 class="mb-0 text-white-50 font-weight-normal" style="font-size: 1.05rem;">
-                                แก้ไขหนังสือเชิญประชุมทบทวนโดยฝ่ายบริหาร (MANAGEMENT REVIEW)
+                                หนังสือเชิญประชุมทบทวนโดยฝ่ายบริหาร (MANAGEMENT REVIEW)
                             </h6>
                         </div>
                         <div>
@@ -362,12 +406,24 @@
                     </div>
                 </div>
 
+                <!-- Header (เฉพาะตอนพิมพ์) -->
+                <div class="print-doc-header">
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <div style="font-size: 16px; font-weight: 700;">ESSOM CO., LTD.</div>
+                            <div style="font-size: 13px;">หนังสือเชิญประชุมทบทวนโดยฝ่ายบริหาร (MANAGEMENT REVIEW)</div>
+                        </div>
+                        <div style="font-size: 12px; font-weight: 600;">ฟอร์มเอกสาร: F9300.1 (5 Jan. 26)</div>
+                    </div>
+                </div>
+
                 <!-- Body -->
-                <div class="card-body p-4 p-md-5"> 
+                <div class="card-body p-4 p-md-5">
                     <form action="{{ route('management-reviews.update', $hd->management_review_hds_id) }}" method="POST">
                         @csrf
-                        @method('PUT')   
+                        @method('PUT')
                         <input type="hidden" name="doc_ref" value="Update">
+
                         <!-- Date Section -->
                         <div class="row mb-4">
                             <div class="col-md-4 col-lg-3">
@@ -385,7 +441,7 @@
                             <div class="section-title">
                                 <i class="fas fa-users"></i> รายชื่อผู้เข้าร่วมประชุม (เรียน)
                             </div>
-                            
+
                             <div class="recipient-card">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -426,10 +482,10 @@
                             </div>
                             <div class="meeting-details-box">
                                 <p class="meeting-text mb-0">
-                                    กรรมการผู้จัดการ ขอเชิญประชุมทบทวนโดยฝ่ายบริหารระบบคุณภาพ/ระบบบริหารทั่วไป 
-                                    ครั้งที่ <input type="text" class="form-inline-input" style="width: 90px;" placeholder="X/YYYY" name="management_review_hds_no" value="{{ $hd->management_review_hds_no }}"> 
-                                    ณ วันที่ <input type="date" class="form-inline-input" style="width: 160px;" name="management_review_hds_date" value="{{ $hd->management_review_hds_date }}"> 
-                                    เวลา <input type="text" class="form-inline-input" style="width: 130px;" name="management_review_hds_time" value="{{ $hd->management_review_hds_time }}"> 
+                                    กรรมการผู้จัดการ ขอเชิญประชุมทบทวนโดยฝ่ายบริหารระบบคุณภาพ/ระบบบริหารทั่วไป
+                                    ครั้งที่ <input type="text" class="form-inline-input" style="width: 90px;" placeholder="X/YYYY" name="management_review_hds_no" value="{{ $hd->management_review_hds_no }}">
+                                    ณ วันที่ <input type="date" class="form-inline-input" style="width: 160px;" name="management_review_hds_date" value="{{ $hd->management_review_hds_date }}">
+                                    เวลา <input type="text" class="form-inline-input" style="width: 130px;" name="management_review_hds_time" value="{{ $hd->management_review_hds_time }}">
                                     ที่ <input type="text" class="form-inline-input" style="width: 220px;" placeholder="ห้องประชุม/สถานที่" name="management_review_hds_location" value="{{ $hd->management_review_hds_location }}">
                                 </p>
                             </div>
@@ -452,10 +508,10 @@
                                             <th style="width: 5%;">#</th>
                                             <th style="width: 30%;">หัวข้อการประชุม</th>
                                             <th style="width: 20%;">วาระการประชุม</th>
-                                            <th style="width: 20%;">ผู้รายงาน</th>
+                                            <th style="width: 18%;">ผู้รายงาน</th>
                                             <th style="width: 15%;">ประธาน</th>
-                                            <th style="width: 10%;">เวลา</th>
-                                            <th style="width: 5%;">จัดการ</th>
+                                            <th style="width: 12%;">เวลา</th>
+                                            <th>จัดการ</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -544,30 +600,47 @@
     document.addEventListener('DOMContentLoaded', function () {
         const tableBody = document.querySelector('#planningTable tbody');
         const btnAddRow = document.getElementById('btnAddRow');
-
-        // ข้อมูลวาระการประชุมเก่าที่ดึงมาจาก Controller ($dt)
         const existingAgenda = @json($dt);
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         function addRow(data = {}) {
             const rowCount = tableBody.children.length + 1;
             const tr = document.createElement('tr');
-            
+
+            const topic = data.agenda_topic || '';
+            const type = data.agenda_type || '';
+            const reporter = data.reporter || '';
+            const chairman = data.chairman || '';
+            const time = data.agenda_time || '';
+
             tr.innerHTML = `
                 <td class="row-number font-weight-bold text-muted">${rowCount}</td>
                 <td>
-                    <textarea name="agenda_topic[]" class="table-input"  rows="15" placeholder="หัวข้อการประชุม">${data.agenda_topic || ''}</textarea>
+                    <textarea name="agenda_topic[]" class="table-input" rows="15" placeholder="หัวข้อการประชุม">${escapeHtml(topic)}</textarea>
+                    <div class="print-text"></div>
                 </td>
                 <td>
-                    <textarea type="text" name="agenda_type[]" class="table-input" rows="7" placeholder="วาระการประชุม">${data.agenda_type || ''}</textarea>
+                    <textarea name="agenda_type[]" class="table-input" rows="15" placeholder="วาระการประชุม">${escapeHtml(type)}</textarea>
+                    <div class="print-text"></div>
                 </td>
                 <td>
-                    <textarea type="text" name="reporter[]" class="table-input" rows="7" placeholder="ผู้รายงาน">${data.reporter || ''}</textarea>
+                    <textarea name="reporter[]" class="table-input" rows="15" placeholder="ผู้รายงาน">${escapeHtml(reporter)}</textarea>
+                    <div class="print-text"></div>
                 </td>
                 <td>
-                    <textarea type="text" name="chairman[]" class="table-input" rows="7"  placeholder="ประธาน">${data.chairman || ''}</textarea>
+                    <textarea name="chairman[]" class="table-input" rows="15" placeholder="ประธาน">${escapeHtml(chairman)}</textarea>
+                    <div class="print-text"></div>
                 </td>
                 <td>
-                    <textarea type="text" name="agenda_time[]" class="table-input" rows="7">${data.agenda_time || ''}</textarea>
+                    <textarea name="agenda_time[]" class="table-input" rows="15" placeholder="เวลา">${escapeHtml(time)}</textarea>
+                    <div class="print-text"></div>
                 </td>
                 <td>
                     <button type="button" class="btn-remove-row btn-delete-row" title="ลบแถว">
@@ -585,6 +658,18 @@
             rows.forEach((row, index) => {
                 const numTd = row.querySelector('.row-number');
                 if (numTd) numTd.textContent = index + 1;
+            });
+        }
+
+        function syncPrintTexts() {
+            tableBody.querySelectorAll('tr').forEach(tr => {
+                const textareas = tr.querySelectorAll('textarea.table-input');
+                const printDivs = tr.querySelectorAll('.print-text');
+                textareas.forEach((ta, idx) => {
+                    if (printDivs[idx]) {
+                        printDivs[idx].textContent = ta.value;
+                    }
+                });
             });
         }
 
@@ -614,12 +699,15 @@
             }
         });
 
-        // โหลดข้อมูลเก่าเข้าตาราง ถ้าไม่มีให้สร้างแถวว่าง 1 แถว
+        window.addEventListener('beforeprint', syncPrintTexts);
+
         if (existingAgenda && existingAgenda.length > 0) {
             existingAgenda.forEach(item => addRow(item));
         } else {
             addRow();
         }
+
+        syncPrintTexts();
     });
 </script>
 @endpush
