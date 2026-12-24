@@ -265,12 +265,25 @@
                             <h5 class="text-danger" style="font-size: 0.95rem;">หมายเหตุ : เริ่มประชุมและตรวจสอบภายในเวลา 8.30 น.</h5>
                         </div>
 
-                        <!-- ปุ่มบันทึกข้อมูล -->
-                        <div class="text-end">
-                            <button type="submit" class="btn btn-primary px-4 py-2" style="background-color: var(--indigo-primary); border: none; border-radius: 8px;">
-                                <i class="fas fa-save mr-1"></i> บันทึกข้อมูล
-                            </button>
-                        </div>
+                       @php
+                            $userName = trim(auth()->user()->name ?? '');
+                            $isChecker = $hd->checked_status === 'N' && trim($hd->checked_by ?? '') === $userName;
+                            $isApprover = $hd->checked_status === 'Y' && $hd->approved_status === 'N' && trim($hd->approved_by ?? '') === $userName;
+                        @endphp
+
+                        @if ($isChecker || $isApprover)
+                            <div class="text-end">
+                                <button type="submit"
+                                        name="submit_action"
+                                        value="{{ $isChecker ? 'check' : 'approve' }}"
+                                        class="btn btn-primary px-4 py-2"
+                                        style="background-color: var(--indigo-primary); border: none; border-radius: 8px;">
+                                    <i class="fas fa-save mr-1"></i>
+                                    {{ $isChecker ? 'บันทึกตรวจสอบ' : 'บันทึกอนุมัติ' }}
+                                </button>
+                            </div>
+                        @endif
+                        
                     </form>
                 </div>
             </div>

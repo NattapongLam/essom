@@ -29,8 +29,8 @@ class IsoInternalAuditPlan extends Controller
      */
     public function create()
     {
-        $hd = null;
-        return view('iso.internalaudit-plan-create', compact('hd'));
+        $emp = DB::table('ms_employee')->where('ms_employee_flag',true)->get();
+        return view('iso.internalaudit-plan-create', compact('emp'));
     }
 
     /**
@@ -54,6 +54,8 @@ class IsoInternalAuditPlan extends Controller
             'docs_status' => "1",
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
+            'checked_status' => 'N',
+            'approved_status' => 'N',
         ];
 
         try {
@@ -116,7 +118,8 @@ class IsoInternalAuditPlan extends Controller
     {
         $hd = InternalauditPlanHd::find($id);
         $dt = InternalauditPlanDt::where('internalaudit_plan_hds_id',$id)->where('internalaudit_plan_dts_flag',true)->get();
-        return view('iso.internalaudit-plan-edit', compact('hd','dt'));
+        $emp = DB::table('ms_employee')->where('ms_employee_flag',true)->get();
+        return view('iso.internalaudit-plan-edit', compact('hd','dt','emp'));
     }
 
     /**
@@ -139,6 +142,8 @@ class IsoInternalAuditPlan extends Controller
                 'prepared_date' => $request->prepared_date,
                 'updated_at' => Carbon::now(), // เปิดใช้งานถ้าตารางมีคอลัมน์นี้
                 'docs_status' => "1",
+                'checked_status' => 'N',
+                'approved_status' => 'N',
             ];
 
             try {
@@ -184,12 +189,14 @@ class IsoInternalAuditPlan extends Controller
                     'checked_by' => $request->checked_by,
                     'checked_date' => $request->checked_date,
                     'docs_status' => "2",
+                    'checked_status' => "Y"
                 ];
             }elseif($hd->docs_status == "2"){
                 $data = [
                     'approved_by' => $request->approved_by,
                     'approved_date' => $request->approved_date,
                     'docs_status' => "3",
+                    'approved_status' => "Y"
                 ];
             }      
             try {

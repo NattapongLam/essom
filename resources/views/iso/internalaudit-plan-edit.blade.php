@@ -2,7 +2,7 @@
 
 @section('content')
 <link href="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet" type="text/css" />
-
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
     /* Custom Indigo Modern Theme */
     :root {
@@ -228,11 +228,23 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Date</label>
-                                    <input class="form-control" type="date" name="prepared_date" value="{{ $hd->prepared_date ?? date('Y-m-d') }}">
+                                    <label>Checked By</label>
+                                    @php $selectedChecked = old('checked_by', $hd->checked_by ?? ''); @endphp
+                                    <select class="form-control select2" name="checked_by" style="width: 100%;">
+                                        <option value="">กรุณาเลือก</option>
+                                        @foreach ($emp as $item)
+                                            <option value="{{ $item->ms_employee_fullname }}"
+                                                {{ $selectedChecked == $item->ms_employee_fullname ? 'selected' : '' }}>
+                                                {{ $item->ms_employee_fullname }}
+                                            </option>
+                                        @endforeach
+                                        @if ($selectedChecked && !$emp->contains('ms_employee_fullname', $selectedChecked))
+                                            <option value="{{ $selectedChecked }}" selected>{{ $selectedChecked }}</option>
+                                        @endif
+                                    </select>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                                                        <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Checked By</label>
                                     <input class="form-control" type="text" name="checked_by" value="{{ $hd->checked_by ?? '' }}" readonly>
@@ -247,7 +259,19 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Approved By</label>
-                                    <input class="form-control" type="text" name="approved_by" value="{{ $hd->approved_by ?? '' }}" readonly>
+                                    @php $selectedApproved = old('approved_by', $hd->approved_by ?? ''); @endphp
+                                    <select class="form-control select2" name="approved_by" style="width: 100%;">
+                                        <option value="">กรุณาเลือก</option>
+                                        @foreach ($emp as $item)
+                                            <option value="{{ $item->ms_employee_fullname }}"
+                                                {{ $selectedApproved == $item->ms_employee_fullname ? 'selected' : '' }}>
+                                                {{ $item->ms_employee_fullname }}
+                                            </option>
+                                        @endforeach
+                                        @if ($selectedApproved && !$emp->contains('ms_employee_fullname', $selectedApproved))
+                                            <option value="{{ $selectedApproved }}" selected>{{ $selectedApproved }}</option>
+                                        @endif
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-md-2">
@@ -278,7 +302,7 @@
 
 @push('scriptjs')
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
 $(document).ready(function() {
     // ฟังก์ชันอัปเดตหมายเลขลำดับ (No) และ Index ของ Name ใน Input อัตโนมัติ
@@ -341,6 +365,13 @@ $(document).ready(function() {
             $(this).closest('tr').remove();
             updateRowNumbers();
         }
+    });
+});
+$(document).ready(function () {
+    $('.select2').select2({
+        placeholder: 'กรุณาเลือก',
+        allowClear: true,
+        width: '100%'
     });
 });
 </script>
