@@ -581,9 +581,15 @@
                             <button type="button" class="btn btn-secondary px-4" onclick="window.print()" style="border-radius: 8px; line-height: 2.2;">
                                 <i class="fas fa-print mr-1"></i> พิมพ์เอกสาร
                             </button>
-                            <button type="submit" class="btn btn-indigo-add shadow-sm">
-                                <i class="fas fa-save mr-1"></i> บันทึกการแก้ไข
-                            </button>
+                            @if ($hd->checked_status == "N")
+                                @if ($hd->checked_by == auth()->user()->name)
+                                    <button type="submit" class="btn btn-indigo-add shadow-sm">
+                                        <i class="fas fa-save mr-1"></i> บันทึกอนุมัติ
+                                    </button>
+                                @endif
+                                
+                            @endif
+                            
                         </div>
                     </form>
                 </div>
