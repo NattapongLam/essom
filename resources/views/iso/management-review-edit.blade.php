@@ -2,7 +2,7 @@
 
 @section('content')
 <link href="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet" type="text/css" />
-
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
     :root {
         --indigo-primary: #4f46e5;
@@ -401,7 +401,19 @@
                                         <div class="row g-2">
                                             <div class="col-sm-7">
                                                 <label class="small text-muted mb-1">ผู้อนุมัติ</label>
-                                                <input class="form-control form-control-custom" type="text" name="checked_by" placeholder="ระบุชื่อผู้อนุมัติ" value="{{ $hd->checked_by }}" readonly>
+                                                 @php $selectedChecked = old('checked_by', $hd->checked_by ?? ''); @endphp
+                                                <select class="form-control select2" name="checked_by" style="width: 100%;">
+                                                    <option value="">กรุณาเลือก</option>
+                                                    @foreach ($emp as $item)
+                                                        <option value="{{ $item->ms_employee_fullname }}"
+                                                            {{ $selectedChecked == $item->ms_employee_fullname ? 'selected' : '' }}>
+                                                            {{ $item->ms_employee_fullname }}
+                                                        </option>
+                                                    @endforeach
+                                                    @if ($selectedChecked && !$emp->contains('ms_employee_fullname', $selectedChecked))
+                                                        <option value="{{ $selectedChecked }}" selected>{{ $selectedChecked }}</option>
+                                                    @endif
+                                                </select>
                                             </div>
                                             <div class="col-sm-5">
                                                 <label class="small text-muted mb-1">วันที่อนุมัติ</label>
@@ -440,7 +452,7 @@
 
 @push('scriptjs')
 <script src="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const tableBody = document.querySelector('#planningTable tbody');
@@ -521,6 +533,13 @@
         } else {
             addRow();
         }
+    });
+$(document).ready(function () {
+        $('.select2').select2({
+            placeholder: 'กรุณาเลือก',
+            allowClear: true,
+            width: '100%'
+        });
     });
 </script>
 @endpush

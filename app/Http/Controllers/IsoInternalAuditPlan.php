@@ -56,6 +56,8 @@ class IsoInternalAuditPlan extends Controller
             'updated_at' => Carbon::now(),
             'checked_status' => 'N',
             'approved_status' => 'N',
+            'checked_by' => $request->checked_by,
+            'approved_by' => $request->approved_by,
         ];
 
         try {
@@ -144,6 +146,8 @@ class IsoInternalAuditPlan extends Controller
                 'docs_status' => "1",
                 'checked_status' => 'N',
                 'approved_status' => 'N',
+                'checked_by' => $request->checked_by,
+                'approved_by' => $request->approved_by,
             ];
 
             try {

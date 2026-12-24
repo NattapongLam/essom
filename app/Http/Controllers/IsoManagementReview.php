@@ -28,8 +28,8 @@ class IsoManagementReview extends Controller
      */
     public function create()
     {
-        $hd = null;
-        return view('iso.management-review-create', compact('hd'));
+        $emp = DB::table('ms_employee')->where('ms_employee_flag',true)->get();
+        return view('iso.management-review-create', compact('emp'));
     }
 
     /**
@@ -53,7 +53,9 @@ class IsoManagementReview extends Controller
                 'prepared_by'                    => auth()->user()->name,
                 'prepared_date'                  => $request->prepared_date,
                 'management_review_hds_flag'     => true,
-                'docs_status'                    => '1'
+                'docs_status'                    => '1',
+                'checked_status'                 => 'N',
+                'checked_by'                    => $request->checked_by,
                 // เอา created_at และ updated_at ออก เพราะ public $timestamps = false;
             ]);
 
@@ -108,7 +110,8 @@ class IsoManagementReview extends Controller
     {
         $hd = ManagementReviewHd::find($id);
         $dt = ManagementReviewDt::where('management_review_hds_id',$id)->where('management_review_dts_flag',true)->get();
-        return view('iso.management-review-edit', compact('hd','dt'));
+        $emp = DB::table('ms_employee')->where('ms_employee_flag',true)->get();
+        return view('iso.management-review-edit', compact('hd','dt','emp'));
     }
 
     /**
@@ -132,7 +135,9 @@ class IsoManagementReview extends Controller
                     'management_review_hds_location' => $request->management_review_hds_location,
                     'prepared_by'                    => $request->prepared_by,
                     'prepared_date'                  => $request->prepared_date,
-                    'docs_status'                    => '1'
+                    'docs_status'                    => '1',
+                    'checked_by'                     => $request->checked_by,
+                    'checked_status'                 => 'N',
                 ]);
                 ManagementReviewDt::where('management_review_hds_id', $id)->delete();
                 if ($request->has('agenda_topic')) {
@@ -164,7 +169,8 @@ class IsoManagementReview extends Controller
                 $hd->update([
                     'checked_by'                    => $request->checked_by,
                     'checked_date'                  => $request->checked_date,
-                    'docs_status'                   => '2'
+                    'docs_status'                   => '2',
+                    'checked_status'                => 'Y',
                 ]);
                 DB::commit();
                 return redirect()->route('management-reviews.index')->with('success', 'อัปเดตข้อมูลสำเร็จ');
