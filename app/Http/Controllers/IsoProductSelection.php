@@ -236,7 +236,7 @@ class IsoProductSelection extends Controller
                 'product_type2' => $request->product_type2,
                 'product_type3' => $request->product_type3,
                 'product_type4' => $request->product_type4,
-                'requested_by' => $request->requested_by,
+                'requested_by' => Auth::user()->name,
                 'requested_date' => $request->requested_date,
                 'product_selection_hd_flag' => true,
                 'updated_at' => Carbon::now(),
